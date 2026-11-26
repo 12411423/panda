@@ -10,6 +10,7 @@ This directory archives the verified baseline and hierarchical SAC checkpoints, 
 - `baseline_guide1_600k/`: Frozen 600k Guide-1-aligned SAC baselines (`B0` no-waypoint and `B1` fixed-waypoint, `seed=0`) with `comparison_summary.json`, `sac_panda.zip`, `sac_panda_best.zip`, `result.json`, `manifest.json`, `effective_config.yaml`, and `logs/progress.csv`.
 - `stage2_m4_v1/`: Stage 2 initial run (`fast_150k` best + `m4_600k` final + `eval/*.json` + `stage2_summary.json`).
 - `stage2_m4_v2_600k/`: Stage 2 v2 run (`sac_panda_best.zip` at 75k + `sac_panda.zip` at 600k + `eval/*.json` + `m4_v2_summary.json` + `logs/progress.csv` + `train.monitor.csv`).
+- `stage2_m4_v3_and_m3_600k/`: Stage 2 v3 adaptive curriculum (`M4-v3`) & fixed curriculum (`M3-fixed`) 600k runs (`m4_v3_600k/` + `m3_fixed_600k/` best/final checkpoints, `eval/*.json`, `stage2_v3_summary.json`, `m4_v3_summary.json`, `logs/progress.csv`, `train.monitor.csv`).
 
 ## 160-Scene Known-Solvable Fixed Benchmark Summary
 
@@ -22,14 +23,18 @@ This directory archives the verified baseline and hierarchical SAC checkpoints, 
 | M4-v1 `600k final` | 73.0% | 35.9% | 0.0% | 10.5% | 16.8% | 26.9% |
 | M4-v2 `600k best` (75k) | 67.6% | 56.4% | 37.8% | 31.6% | 44.2% | 42.5% |
 | M4-v2 `600k final` (600k) | 37.8% | 41.0% | 2.7% | 5.3% | 18.9% | 20.0% |
+| M3-fixed `600k best` (75k) | 67.6% | 56.4% | 37.8% | 31.6% | 44.2% | 42.5% |
+| M3-fixed `600k final` (600k) | 51.4% | 35.9% | 21.6% | 5.3% | 24.2% | 26.3% |
+| M4-v3 `600k best` (400k, Stage 3) | 70.3% | 51.3% | 64.9% | 31.6% | 52.6% | 48.1% |
+| M4-v3 `600k final` (600k) | 56.8% | 48.7% | 8.1% | 5.3% | 24.2% | 27.5% |
 
 ## Re-evaluating a Curated Checkpoint
 
 ```bash
 ./scripts/python.sh -m research.benchmark.eval_hier \
-  --checkpoint results/stage2_m4_v2_600k/sac_seed0/sac_panda_best.zip \
-  --config results/stage2_m4_v2_600k/sac_seed0/effective_config.yaml \
+  --checkpoint results/stage2_m4_v3_and_m3_600k/m4_v3_600k/sac_panda_best.zip \
+  --config results/stage2_m4_v3_and_m3_600k/m4_v3_600k/effective_config.yaml \
   --planner-mode reachability_stagnation \
   --scenes runs/student1/stage1_planner/fixed_scenes_dev160.json \
-  --output /tmp/reeval_m4_v2_best.json
+  --output /tmp/reeval_m4_v3_best.json
 ```

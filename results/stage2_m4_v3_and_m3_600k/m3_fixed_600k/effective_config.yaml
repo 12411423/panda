@@ -1,0 +1,171 @@
+implementation: guide_reconstruction_v1
+description: Goal-conditioned hierarchical SAC with reachability planning and an adaptive
+  curriculum.
+physics:
+  timestep: 0.002
+  n_substeps: 10
+  arm_kp: 4500.0
+  arm_kd: 450.0
+  preserve_wrist_gains: true
+control:
+  action_scale: 0.08
+  ik_damping: 0.08
+  tcp_offset:
+  - 0.0
+  - 0.0
+  - 0.1034
+  joint_limit_margin: 0.001
+  gripper_ctrl: 255.0
+  reset_qpos:
+  - 0.0
+  - -0.78539816
+  - 0.0
+  - -2.35619449
+  - 0.0
+  - 1.57079633
+  - 0.78539816
+  - 0.04
+  - 0.04
+task:
+  scenario: dynamic_goal_dynamic_obstacles
+  max_episode_steps: 250
+  max_obstacles: 5
+  success_tolerance: 0.1
+  accuracy_tolerance: 0.05
+  workspace_low:
+  - 0.15
+  - -0.45
+  - 0.15
+  workspace_high:
+  - 0.75
+  - 0.45
+  - 0.8
+  obstacle_radius: 0.04
+  goal_motion_amplitude: 0.015
+  goal_motion_frequency: 0.15
+  obstacle_motion_amplitude: 0.025
+  obstacle_motion_frequency: 0.2
+  waypoint_tolerance: 0.07
+  table_center:
+  - 0.4
+  - 0.0
+  - -0.03
+  table_half_size:
+  - 0.55
+  - 0.6
+  - 0.03
+  obstacle_sampling_mode: workspace_scatter
+  min_goal_obstacle_distance: 0.14
+  min_initial_robot_clearance: 0.08
+  min_obstacle_separation: 0.12
+hierarchy:
+  planner_mode: reachability_stagnation
+  subgoal_tolerance: 0.07
+  subgoal_reach_bonus: 25.0
+  stagnation_window: 20
+  stagnation_min_progress: 0.015
+  stagnation_cooldown: 15
+  max_replans: 4
+  safety_margin: 0.005
+  rrt_iters: 350
+  eval_rrt_iters: 600
+curriculum:
+  mode: fixed
+  near_target_radius:
+  - 0.1
+  - 0.2
+  far_target_radius:
+  - 0.3
+  - 0.4
+  blocked_start: 0.5
+  blocked_probability_final: 0.0
+  wall_spacing: 0.1
+  waypoint_clearance: 0.12
+  hierarchy_stages:
+  - target_radius:
+    - 0.15
+    - 0.25
+    max_obstacles: 3
+    occluded_probability: 0.0
+    occluded_layouts: []
+  - target_radius:
+    - 0.2
+    - 0.3
+    max_obstacles: 5
+    occluded_probability: 0.15
+    occluded_layouts:
+    - wall
+  - target_radius:
+    - 0.25
+    - 0.35
+    max_obstacles: 5
+    occluded_probability: 0.35
+    occluded_layouts:
+    - wall
+    - u_shape
+  - target_radius:
+    - 0.3
+    - 0.38
+    max_obstacles: 5
+    occluded_probability: 0.5
+    occluded_layouts:
+    - wall
+    - u_shape
+    - narrow_passage
+  adaptive:
+    stage_scoped_feedback: true
+    min_steps_per_stage: 50000
+    max_steps_per_stage: 125000
+    advance_normal_success: 0.65
+    advance_blocked_success: 0.3
+    advance_cap_no_collision: 0.6
+    regress_no_collision: 0.5
+    regress_patience: 2
+reward:
+  goal_distance: 500.0
+  obstacle_proximity: 12.0
+  obstacle_exponent: 26
+  progress: 6.0
+  near_bonus: 5.0
+  near_radius: 0.2
+  precision_bonus: 15.0
+  precision_tolerance: 0.05
+  precision_bonus_mode: per_step
+  safety_penalty: 70.0
+  safety_distance: 0.07
+  collision_penalty: 45.0
+  action_smoothness: 1.0
+  giveup_penalty: 40.0
+  scale: 0.1
+  waypoint_progress: 0.0
+  waypoint_reach_bonus: 0.0
+  waypoint_goal_discount: 1.0
+training:
+  steps: 600000
+  seeds:
+  - 0
+  - 1
+  - 2
+  device: cuda
+  cpu_threads: 1
+  learning_rate: 0.0003
+  gamma: 0.99
+  net_arch:
+  - 256
+  - 256
+evaluation:
+  every_steps: 25000
+  validation_scenes_path: runs/student1/stage1_planner/fixed_scenes_dev160.json
+  validation_per_layout: 12
+  selection_blocked_weight: 0.7
+  selection_normal_weight: 0.3
+algorithms:
+  sac:
+    batch_size: 256
+    buffer_size: 300000
+    learning_starts: 5000
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    target_entropy: auto
