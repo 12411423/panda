@@ -1,0 +1,514 @@
+{
+  "algorithm": "sac",
+  "seed": 0,
+  "implementation": "SB3 guide reconstruction",
+  "mode": "formal",
+  "original_config_path": "/home/sustech/panda_sac_project/configs/panda_v14_aligned.yaml",
+  "original_config_sha256": "332835afa881102b3b6b73cfbcda89790fc3b245ec3154d94cf71bf3aa647813",
+  "effective_config": {
+    "implementation": "guide_reconstruction_v1",
+    "description": "Guide-aligned v14 baseline with franka_ready pose, v4 goal-obstacle clearance, workspace-scattered normal obstacles, per-step collision-free precision bonus, SB3 auto target_entropy, and unblocked normal evaluation.",
+    "physics": {
+      "timestep": 0.002,
+      "n_substeps": 10,
+      "arm_kp": 4500.0,
+      "arm_kd": 450.0,
+      "preserve_wrist_gains": true
+    },
+    "control": {
+      "action_scale": 0.08,
+      "ik_damping": 0.08,
+      "tcp_offset": [
+        0.0,
+        0.0,
+        0.1034
+      ],
+      "joint_limit_margin": 0.001,
+      "gripper_ctrl": 255.0,
+      "reset_qpos": [
+        0.0,
+        -0.78539816,
+        0.0,
+        -2.35619449,
+        0.0,
+        1.57079633,
+        0.78539816,
+        0.04,
+        0.04
+      ]
+    },
+    "task": {
+      "scenario": "dynamic_goal_dynamic_obstacles",
+      "max_episode_steps": 250,
+      "max_obstacles": 5,
+      "success_tolerance": 0.1,
+      "accuracy_tolerance": 0.05,
+      "workspace_low": [
+        0.15,
+        -0.45,
+        0.15
+      ],
+      "workspace_high": [
+        0.75,
+        0.45,
+        0.8
+      ],
+      "obstacle_radius": 0.04,
+      "goal_motion_amplitude": 0.015,
+      "goal_motion_frequency": 0.15,
+      "obstacle_motion_amplitude": 0.025,
+      "obstacle_motion_frequency": 0.2,
+      "waypoint_tolerance": 0.07,
+      "table_center": [
+        0.4,
+        0.0,
+        -0.03
+      ],
+      "table_half_size": [
+        0.55,
+        0.6,
+        0.03
+      ],
+      "obstacle_sampling_mode": "workspace_scatter",
+      "min_goal_obstacle_distance": 0.16,
+      "min_initial_robot_clearance": 0.08,
+      "min_obstacle_separation": 0.12
+    },
+    "curriculum": {
+      "near_target_radius": [
+        0.1,
+        0.2
+      ],
+      "far_target_radius": [
+        0.3,
+        0.4
+      ],
+      "blocked_start": 0.5,
+      "blocked_probability_final": 0.0,
+      "wall_spacing": 0.1,
+      "waypoint_clearance": 0.12,
+      "stages": [
+        {
+          "start": 0.0,
+          "target_radius": [
+            0.1,
+            0.2
+          ],
+          "max_obstacles": 3,
+          "blocked_probability": 0.0
+        },
+        {
+          "start": 0.25,
+          "target_radius": [
+            0.2,
+            0.3
+          ],
+          "max_obstacles": 5,
+          "blocked_probability": 0.0
+        },
+        {
+          "start": 0.55,
+          "target_radius": [
+            0.3,
+            0.4
+          ],
+          "max_obstacles": 5,
+          "blocked_probability": 0.0
+        }
+      ]
+    },
+    "reward": {
+      "goal_distance": 500.0,
+      "obstacle_proximity": 12.0,
+      "obstacle_exponent": 26,
+      "progress": 6.0,
+      "near_bonus": 5.0,
+      "near_radius": 0.2,
+      "precision_bonus": 15.0,
+      "precision_tolerance": 0.05,
+      "precision_bonus_mode": "per_step",
+      "safety_penalty": 70.0,
+      "safety_distance": 0.07,
+      "collision_penalty": 45.0,
+      "action_smoothness": 1.0,
+      "giveup_penalty": 40.0,
+      "scale": 0.1,
+      "waypoint_progress": 0.0,
+      "waypoint_reach_bonus": 0.0,
+      "waypoint_goal_discount": 1.0
+    },
+    "training": {
+      "steps": 600000,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "device": "cuda",
+      "cpu_threads": 1,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "net_arch": [
+        256,
+        256
+      ]
+    },
+    "evaluation": {
+      "every_steps": 25000,
+      "validation_episodes_per_k": 4,
+      "episodes_per_k": 20,
+      "seed_start": 10000,
+      "test_seed_start": 20000,
+      "curriculum_progress": 1.0,
+      "force_unblocked_normal": true
+    },
+    "algorithms": {
+      "sac": {
+        "batch_size": 256,
+        "buffer_size": 300000,
+        "learning_starts": 5000,
+        "tau": 0.005,
+        "train_freq": 1,
+        "gradient_steps": 1,
+        "ent_coef": "auto",
+        "target_entropy": "auto"
+      },
+      "ppo": {
+        "n_steps": 1000,
+        "batch_size": 250,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.0,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5
+      }
+    }
+  },
+  "budget": 600000,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "mujoco": "3.17.0",
+    "gymnasium": "1.2.0",
+    "stable-baselines3": "2.8.0",
+    "numpy": "2.4.6"
+  },
+  "source_sha256": {
+    "eval_obstacle_sweep.py": "7a8f73eb14fc6d2edf2d7faf6c0f538f31acb088eca73c7a142a2793253ab8ed",
+    "train_panda.py": "e55e5dfad319848dfda73e35bd7ff6fb158fd81b9d17ed8cdc322a23a8e0d625",
+    "uv.lock": "18a2bf69645a8fbebac6ed37f27e4011117b8f87d74e393cfc6124e5e36e0244",
+    "pyproject.toml": "e96e9403fb20cd50401b1036b7af1f6b417c1ce49485ce33042fab26d49bb413",
+    "eval_success.py": "52a45f1885fe6c1a768dac11ca817d603d990ebe1dec728f0038e4874a6d1b16",
+    "make_demo_around.py": "8b4557a066629df97fbf310ca423c56d0c8afaed8f168a384c384744ab4bad0b",
+    "compare_panda.py": "a0e584f4410f4e5e0ae79caab1ef8dff91cee019ab98c3205e8da6c89b808e47",
+    "render_panda.py": "d61baa0db16ff8ac920cf654d48355c345bdbb7919692dcaa0655ae9434fa4bf",
+    "src/sac_mujoco/curriculum.py": "b3cf78c054a2feb1fbc62cc8dac2e3dbc18cfe2a034287dac1ef533bc702ca53",
+    "src/sac_mujoco/rewards.py": "a7f8f5a5d7b1ea0e2188557bc793c24d2155fd18398b679c08d537bf9f7d596b",
+    "src/sac_mujoco/rendering.py": "c443dfcb408d6643c66b05f5bb96b5b6dd76c321747500b754b290f1f0a630b4",
+    "src/sac_mujoco/__init__.py": "cbfa46c2506460fa9fb9fe44bd57ff49748cfa0c646c5cda6410d243b242cbb4",
+    "src/sac_mujoco/selection.py": "ea7d02792fb2b90615ab77e0ff0807f8a6659d596221a1ef9121637a732a180e",
+    "src/sac_mujoco/eval_cli.py": "213ce4fab1f5a7af49bab21fc398825268796c214b9a825e016f5e3b862a00ad",
+    "src/sac_mujoco/evaluation.py": "7f1dfc4ccbc77e13e7e5f1e335650260dde7503ce76c477622c22e3b524df9da",
+    "src/sac_mujoco/training.py": "1ac0bc3642f8ccf45fec18517ac15c2f69b9a7e650a90991f5cbec777f0939aa",
+    "src/sac_mujoco/scene.py": "88c51b7fcc4e8ecfb5874477c65c5012db6b6179837d301fc7fd057a4ad75a40",
+    "src/sac_mujoco/config.py": "fae44cd6c0251042fff097a1003b6d2fe5753654ee047b9d3bf0590877b26610",
+    "src/sac_mujoco/envs/panda_paper_like.py": "9d776368a5bc95787ebb36aad8892629c94a94d0f55984987740af56fc39716d",
+    "src/sac_mujoco/envs/__init__.py": "97ec2b01a4363c9f711086efa43126f1fb9065c46ab1fd5cc1251c666a85094e",
+    "src/sac_mujoco/algorithms/__init__.py": "bac04bcc882f22964c27a5122837c0d6d0d4db8804ba5afe4bdc9bda98d29f40",
+    "src/sac_mujoco/algorithms/sac.py": "914806735b38fc3daf446339e13516325f940278ab842618e3457922e6a48767",
+    "src/panda_sim/validation.py": "fe7777a514d87a8c47333b65db8ba35e0797ace6e323dc6fdf56f754e24acbc7",
+    "src/panda_sim/__init__.py": "31f21e1190459cb75e7b8a918c4d1f2405873105976e6a52b23552af0706a1af",
+    "scripts/view_model.py": "8dfb50accb801cece823c4ccb58596ce09a47a0bbbd509c6af6c5d6cc8e46631",
+    "scripts/inspect_model.py": "f71441054355826c2e213b7b4b89d99884f867d2eaf3fc895a24fbb9931d0807",
+    "scripts/check_task.py": "d337c3dfec03921535329216a99d3803980f42fa5ed8a22ca1a90408c98977c5",
+    "scripts/check_runtime.py": "1f60f26da2ce6eba2f1e6c2645658e1b274c147d4c51c74d3910fe55161dfe60",
+    "scripts/validate_motion.py": "3aa874f38b89d04d67949f6a9adda1277cf7a240b0fbe1d243aa422efa150128",
+    "scripts/check_video.py": "bff989668188448867b5bb3582c2ccb79072e802d447cc8a4d5e7c4d3848defd",
+    "assets/franka_emika_panda/mjx_panda_nohand.xml": "744cdcbd5ecb9ea944247e5f3e2630cbca00765643f03c27fec8acfbf461cc10",
+    "assets/franka_emika_panda/mjx_scene.xml": "f44dbff11270469ba74bef5ee4349d8e483f85d1c0c1e7883fc84aabb73be3f5",
+    "assets/franka_emika_panda/panda.xml": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+    "assets/franka_emika_panda/scene.xml": "d3933265c01e4301f192163364b2389013c283a9b1645ab158da8a5d837789a7",
+    "assets/franka_emika_panda/hand.xml": "d2a6539d0fd7c55c75c14f11c78f04505ee33f31d93e6112e3ad7120e5ee786a",
+    "assets/franka_emika_panda/mjx_panda.xml": "0584e8f5e30a6b33125a9aeb6f03756490ad9fa0883563d1a24e6b8647662843",
+    "assets/franka_emika_panda/mjx_single_cube.xml": "333997ddcb065ff94871247fb2b96e1847119549bfba7a6db645fdb6cdc5199b",
+    "assets/franka_emika_panda/panda_nohand.xml": "f05c9674dbc6081c8f096133d8537bdd977f87ec8eeb6264a77a9295ae88af09",
+    "assets/franka_emika_panda/mjx_hand.xml": "cf1d16467d4bd5c69f77cdcc5af2e7e1ad957416661f20d3c4029b73622b4068",
+    "assets/franka_emika_panda/assets/link0_3.obj": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046",
+    "assets/franka_emika_panda/assets/link4_2.obj": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175",
+    "assets/franka_emika_panda/assets/link6_1.obj": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1",
+    "assets/franka_emika_panda/assets/link6_12.obj": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021",
+    "assets/franka_emika_panda/assets/link6_7.obj": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73",
+    "assets/franka_emika_panda/assets/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+    "assets/franka_emika_panda/assets/link0_9.obj": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5",
+    "assets/franka_emika_panda/assets/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+    "assets/franka_emika_panda/assets/link5_1.obj": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6",
+    "assets/franka_emika_panda/assets/link0_8.obj": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a",
+    "assets/franka_emika_panda/assets/link4_3.obj": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136",
+    "assets/franka_emika_panda/assets/link6_13.obj": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d",
+    "assets/franka_emika_panda/assets/hand_0.obj": "b94aab901086f85df04c019b30f43bf9aa23a7ad0443ec80a8c14662a41cabd2",
+    "assets/franka_emika_panda/assets/link5_collision_1.obj": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15",
+    "assets/franka_emika_panda/assets/link7_1.obj": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00",
+    "assets/franka_emika_panda/assets/link7_7.obj": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54",
+    "assets/franka_emika_panda/assets/link0_0.obj": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c",
+    "assets/franka_emika_panda/assets/link3_3.obj": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd",
+    "assets/franka_emika_panda/assets/link3_2.obj": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa",
+    "assets/franka_emika_panda/assets/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+    "assets/franka_emika_panda/assets/link6_16.obj": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f",
+    "assets/franka_emika_panda/assets/hand_2.obj": "e0f44a71712afa5b98eb20355eff17763d3e2e19f459b2bef19abed3727e64b3",
+    "assets/franka_emika_panda/assets/link0_11.obj": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c",
+    "assets/franka_emika_panda/assets/hand_3.obj": "a431a06d99e88a1b322b3122a01424ee7704daeaad0bc343b90b9604f014ad0c",
+    "assets/franka_emika_panda/assets/link7_4.obj": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018",
+    "assets/franka_emika_panda/assets/link0_4.obj": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26",
+    "assets/franka_emika_panda/assets/link6_2.obj": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0",
+    "assets/franka_emika_panda/assets/link5_collision_0.obj": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b",
+    "assets/franka_emika_panda/assets/link0_2.obj": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05",
+    "assets/franka_emika_panda/assets/hand_1.obj": "cd76f7494bb314406a1819c46eb826ee254894f87235714f604a470653d9badb",
+    "assets/franka_emika_panda/assets/link6_6.obj": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681",
+    "assets/franka_emika_panda/assets/link1.obj": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae",
+    "assets/franka_emika_panda/assets/link7_6.obj": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb",
+    "assets/franka_emika_panda/assets/finger_0.obj": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c",
+    "assets/franka_emika_panda/assets/link7_0.obj": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93",
+    "assets/franka_emika_panda/assets/link6_10.obj": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4",
+    "assets/franka_emika_panda/assets/link6_8.obj": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf",
+    "assets/franka_emika_panda/assets/link5_0.obj": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71",
+    "assets/franka_emika_panda/assets/link0_1.obj": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed",
+    "assets/franka_emika_panda/assets/link6_14.obj": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26",
+    "assets/franka_emika_panda/assets/link6_15.obj": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6",
+    "assets/franka_emika_panda/assets/link6_11.obj": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901",
+    "assets/franka_emika_panda/assets/link2.obj": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b",
+    "assets/franka_emika_panda/assets/link7_5.obj": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491",
+    "assets/franka_emika_panda/assets/link0_7.obj": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb",
+    "assets/franka_emika_panda/assets/link3_1.obj": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118",
+    "assets/franka_emika_panda/assets/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+    "assets/franka_emika_panda/assets/finger_1.obj": "cf239e9aca26bba09dbbf1c544c47d87cfc9a2f0637c8bb786af750b6d4eca44",
+    "assets/franka_emika_panda/assets/hand_4.obj": "21f96ef6a8de082e41b1ea9834f1043de359e5d60305541bcb63539581f53bff",
+    "assets/franka_emika_panda/assets/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+    "assets/franka_emika_panda/assets/link6_3.obj": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27",
+    "assets/franka_emika_panda/assets/link6_5.obj": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6",
+    "assets/franka_emika_panda/assets/link0_5.obj": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6",
+    "assets/franka_emika_panda/assets/link6_4.obj": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2",
+    "assets/franka_emika_panda/assets/link7_2.obj": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5",
+    "assets/franka_emika_panda/assets/link5_collision_2.obj": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040",
+    "assets/franka_emika_panda/assets/link4_0.obj": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f",
+    "assets/franka_emika_panda/assets/link5_2.obj": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4",
+    "assets/franka_emika_panda/assets/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+    "assets/franka_emika_panda/assets/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+    "assets/franka_emika_panda/assets/link4_1.obj": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0",
+    "assets/franka_emika_panda/assets/link3_0.obj": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178",
+    "assets/franka_emika_panda/assets/link0_10.obj": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848",
+    "assets/franka_emika_panda/assets/link6_0.obj": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9",
+    "assets/franka_emika_panda/assets/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+    "assets/franka_emika_panda/assets/link6_9.obj": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a",
+    "assets/franka_emika_panda/assets/link7_3.obj": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70",
+    "assets/scenes/paper_panda.xml": "64e236bb5826671208c22d41e0e926cf947207cb64dfc52fab3b22558766e579",
+    "configs/panda_v14_waypoint.yaml": "791c6ef4a1bf5b8085f3f50b1a7a71760ba5ed0bbad8d4edf3591cf8b99cbc9d",
+    "configs/panda_v13.yaml": "039b32d93825a4393cb4aad964a175f1b89401dba5d66f454466b70ddf3c6dc7",
+    "configs/motion_check.yaml": "00d957fd40f475cab9ec960a2abc2d5f73121773473c871ceb64339981241fba",
+    "configs/panda_v14_aligned.yaml": "332835afa881102b3b6b73cfbcda89790fc3b245ec3154d94cf71bf3aa647813",
+    "configs/panda_v14_curriculum.yaml": "f9230b2769d3b2d3e49e3b51cc4dd1ef2b2d73c4ada9032558861ef7518cfab7",
+    "tests/test_curriculum.py": "b2bfd9e57379fd667c6e77771387ce969f6666b1f659dd0c3381583a69d3808a",
+    "tests/test_foundation.py": "9b1834d0f06d36e17466daaac8be1da5cf223b9a7bbfaff88883c356ccda86df",
+    "tests/test_protocol.py": "778262e1495bb4304be0fed582752e4a5f89e3df1ffb28a5d1c55b5bdae46a11",
+    "tests/test_aligned_v14.py": "d983690ed35a29dfc89eb346df27d20ae61cf29d295481200b104131f603e79c",
+    "tests/test_task.py": "9bdca1f6e80c47992db17a88ca494e5ff8ea8496f773d8d9f76555e079c8c6d4"
+  },
+  "fingerprint": "5dcb735970586a453f1e15c0b235ce57998032cdc27f6c6b1baee1246cd0ecc2",
+  "device": "cuda",
+  "environment": {
+    "implementation": "guide_reconstruction_v1",
+    "task_config_sha256": "332835afa881102b3b6b73cfbcda89790fc3b245ec3154d94cf71bf3aa647813",
+    "scenario": "dynamic_goal_dynamic_obstacles",
+    "effective_config": {
+      "implementation": "guide_reconstruction_v1",
+      "description": "Guide-aligned v14 baseline with franka_ready pose, v4 goal-obstacle clearance, workspace-scattered normal obstacles, per-step collision-free precision bonus, SB3 auto target_entropy, and unblocked normal evaluation.",
+      "physics": {
+        "timestep": 0.002,
+        "n_substeps": 10,
+        "arm_kp": 4500.0,
+        "arm_kd": 450.0,
+        "preserve_wrist_gains": true
+      },
+      "control": {
+        "action_scale": 0.08,
+        "ik_damping": 0.08,
+        "tcp_offset": [
+          0.0,
+          0.0,
+          0.1034
+        ],
+        "joint_limit_margin": 0.001,
+        "gripper_ctrl": 255.0,
+        "reset_qpos": [
+          0.0,
+          -0.78539816,
+          0.0,
+          -2.35619449,
+          0.0,
+          1.57079633,
+          0.78539816,
+          0.04,
+          0.04
+        ]
+      },
+      "task": {
+        "scenario": "dynamic_goal_dynamic_obstacles",
+        "max_episode_steps": 250,
+        "max_obstacles": 5,
+        "success_tolerance": 0.1,
+        "accuracy_tolerance": 0.05,
+        "workspace_low": [
+          0.15,
+          -0.45,
+          0.15
+        ],
+        "workspace_high": [
+          0.75,
+          0.45,
+          0.8
+        ],
+        "obstacle_radius": 0.04,
+        "goal_motion_amplitude": 0.015,
+        "goal_motion_frequency": 0.15,
+        "obstacle_motion_amplitude": 0.025,
+        "obstacle_motion_frequency": 0.2,
+        "waypoint_tolerance": 0.07,
+        "table_center": [
+          0.4,
+          0.0,
+          -0.03
+        ],
+        "table_half_size": [
+          0.55,
+          0.6,
+          0.03
+        ],
+        "obstacle_sampling_mode": "workspace_scatter",
+        "min_goal_obstacle_distance": 0.16,
+        "min_initial_robot_clearance": 0.08,
+        "min_obstacle_separation": 0.12
+      },
+      "curriculum": {
+        "near_target_radius": [
+          0.1,
+          0.2
+        ],
+        "far_target_radius": [
+          0.3,
+          0.4
+        ],
+        "blocked_start": 0.5,
+        "blocked_probability_final": 0.0,
+        "wall_spacing": 0.1,
+        "waypoint_clearance": 0.12,
+        "stages": [
+          {
+            "start": 0.0,
+            "target_radius": [
+              0.1,
+              0.2
+            ],
+            "max_obstacles": 3,
+            "blocked_probability": 0.0
+          },
+          {
+            "start": 0.25,
+            "target_radius": [
+              0.2,
+              0.3
+            ],
+            "max_obstacles": 5,
+            "blocked_probability": 0.0
+          },
+          {
+            "start": 0.55,
+            "target_radius": [
+              0.3,
+              0.4
+            ],
+            "max_obstacles": 5,
+            "blocked_probability": 0.0
+          }
+        ]
+      },
+      "reward": {
+        "goal_distance": 500.0,
+        "obstacle_proximity": 12.0,
+        "obstacle_exponent": 26,
+        "progress": 6.0,
+        "near_bonus": 5.0,
+        "near_radius": 0.2,
+        "precision_bonus": 15.0,
+        "precision_tolerance": 0.05,
+        "precision_bonus_mode": "per_step",
+        "safety_penalty": 70.0,
+        "safety_distance": 0.07,
+        "collision_penalty": 45.0,
+        "action_smoothness": 1.0,
+        "giveup_penalty": 40.0,
+        "scale": 0.1,
+        "waypoint_progress": 0.0,
+        "waypoint_reach_bonus": 0.0,
+        "waypoint_goal_discount": 1.0
+      },
+      "training": {
+        "steps": 600000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "device": "cuda",
+        "cpu_threads": 1,
+        "learning_rate": 0.0003,
+        "gamma": 0.99,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "evaluation": {
+        "every_steps": 25000,
+        "validation_episodes_per_k": 4,
+        "episodes_per_k": 20,
+        "seed_start": 10000,
+        "test_seed_start": 20000,
+        "curriculum_progress": 1.0,
+        "force_unblocked_normal": true
+      },
+      "algorithms": {
+        "sac": {
+          "batch_size": 256,
+          "buffer_size": 300000,
+          "learning_starts": 5000,
+          "tau": 0.005,
+          "train_freq": 1,
+          "gradient_steps": 1,
+          "ent_coef": "auto",
+          "target_entropy": "auto"
+        },
+        "ppo": {
+          "n_steps": 1000,
+          "batch_size": 250,
+          "n_epochs": 10,
+          "gae_lambda": 0.95,
+          "clip_range": 0.2,
+          "ent_coef": 0.0,
+          "vf_coef": 0.5,
+          "max_grad_norm": 0.5
+        }
+      }
+    },
+    "observation_layout": [
+      "tcp[3]",
+      "tcp_velocity[3]",
+      "goal_relative[3]",
+      "goal_velocity[3]",
+      "waypoint_relative[3]",
+      "five_obstacles_relative_and_velocity[30]"
+    ],
+    "reset_pose": "custom_qpos",
+    "distance_metric": "minimum signed enabled robot collision geom to obstacle sphere",
+    "evaluation": false,
+    "initial_curriculum": 0.0
+  }
+}

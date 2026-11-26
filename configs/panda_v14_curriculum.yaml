@@ -1,0 +1,132 @@
+implementation: guide_reconstruction_v1
+description: 'V14-inspired curriculum-only experiment: three 100k stages; unchanged
+  rewards, control, networks; fixed original far benchmark.'
+physics:
+  timestep: 0.002
+  n_substeps: 10
+  arm_kp: 4500.0
+  arm_kd: 450.0
+control:
+  action_scale: 0.08
+  ik_damping: 0.08
+  tcp_offset:
+  - 0.0
+  - 0.0
+  - 0.1034
+  joint_limit_margin: 0.001
+  gripper_ctrl: 255.0
+task:
+  scenario: dynamic_goal_dynamic_obstacles
+  max_episode_steps: 250
+  max_obstacles: 5
+  success_tolerance: 0.1
+  accuracy_tolerance: 0.05
+  workspace_low:
+  - 0.15
+  - -0.45
+  - 0.15
+  workspace_high:
+  - 0.75
+  - 0.45
+  - 0.8
+  obstacle_radius: 0.04
+  goal_motion_amplitude: 0.015
+  goal_motion_frequency: 0.15
+  obstacle_motion_amplitude: 0.025
+  obstacle_motion_frequency: 0.2
+  waypoint_tolerance: 0.07
+  table_center:
+  - 0.4
+  - 0.0
+  - -0.03
+  table_half_size:
+  - 0.55
+  - 0.6
+  - 0.03
+curriculum:
+  near_target_radius:
+  - 0.1
+  - 0.2
+  far_target_radius:
+  - 0.3
+  - 0.4
+  blocked_start: 0.4
+  blocked_probability_final: 0.3
+  wall_spacing: 0.1
+  waypoint_clearance: 0.12
+  stages:
+  - start: 0.0
+    target_radius:
+    - 0.1
+    - 0.2
+    max_obstacles: 3
+    blocked_probability: 0.0
+  - start: 0.3333333333333333
+    target_radius:
+    - 0.2
+    - 0.3
+    max_obstacles: 5
+    blocked_probability: 0.0
+  - start: 0.6666666666666666
+    target_radius:
+    - 0.3
+    - 0.35
+    max_obstacles: 5
+    blocked_probability: 0.3
+reward:
+  goal_distance: 500.0
+  obstacle_proximity: 12.0
+  obstacle_exponent: 26
+  progress: 6.0
+  near_bonus: 5.0
+  near_radius: 0.2
+  precision_bonus: 15.0
+  precision_tolerance: 0.05
+  safety_penalty: 70.0
+  safety_distance: 0.07
+  collision_penalty: 45.0
+  action_smoothness: 1.0
+  giveup_penalty: 40.0
+  scale: 0.1
+  waypoint_progress: 0.0
+training:
+  steps: 300000
+  seeds:
+  - 0
+  - 1
+  - 2
+  device: cuda
+  cpu_threads: 1
+  learning_rate: 0.0003
+  gamma: 0.99
+  net_arch:
+  - 256
+  - 256
+evaluation:
+  every_steps: 25000
+  validation_episodes_per_k: 4
+  episodes_per_k: 20
+  seed_start: 10000
+  test_seed_start: 20000
+  curriculum_progress: 1.0
+  task_config: configs/panda_v13.yaml
+  task_config_sha256: 039b32d93825a4393cb4aad964a175f1b89401dba5d66f454466b70ddf3c6dc7
+algorithms:
+  sac:
+    batch_size: 256
+    buffer_size: 300000
+    learning_starts: 5000
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    target_entropy_scale: 0.2
+  ppo:
+    n_steps: 1000
+    batch_size: 250
+    n_epochs: 10
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.0
+    vf_coef: 0.5
+    max_grad_norm: 0.5

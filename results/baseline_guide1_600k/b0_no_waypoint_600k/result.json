@@ -1,0 +1,6677 @@
+{
+  "status": "completed",
+  "mode": "formal",
+  "algorithm": "sac",
+  "seed": 0,
+  "actual_timesteps": 600000,
+  "optimizer_updates": 1785000,
+  "optimizer_steps_by_component": {
+    "actor": 595000,
+    "critic": 595000,
+    "entropy": 595000
+  },
+  "learning_updates": 595000,
+  "learning_update_unit": "gradient_iterations",
+  "formal_training_updates": 1785000,
+  "fingerprint": "5dcb735970586a453f1e15c0b235ce57998032cdc27f6c6b1baee1246cd0ecc2",
+  "device": "cuda",
+  "training_seconds": 3195.890465405988,
+  "evaluation_seconds": 316.3647591510089,
+  "rollout_summary": {
+    "episodes": 2400,
+    "last_window_episodes": 20,
+    "mean_reward_last_20": -353.8946343000001,
+    "mean_safe_rate_last_20": 0.9171999999999999,
+    "mean_accuracy_last_20": 0.05800000000000001,
+    "best_mean20": 268.24822475
+  },
+  "training_exposure": [
+    {
+      "stage": 0,
+      "num_obstacles": 1,
+      "blocked": false,
+      "episodes": 204
+    },
+    {
+      "stage": 0,
+      "num_obstacles": 2,
+      "blocked": false,
+      "episodes": 189
+    },
+    {
+      "stage": 0,
+      "num_obstacles": 3,
+      "blocked": false,
+      "episodes": 207
+    },
+    {
+      "stage": 1,
+      "num_obstacles": 1,
+      "blocked": false,
+      "episodes": 152
+    },
+    {
+      "stage": 1,
+      "num_obstacles": 2,
+      "blocked": false,
+      "episodes": 139
+    },
+    {
+      "stage": 1,
+      "num_obstacles": 3,
+      "blocked": false,
+      "episodes": 151
+    },
+    {
+      "stage": 1,
+      "num_obstacles": 4,
+      "blocked": false,
+      "episodes": 139
+    },
+    {
+      "stage": 1,
+      "num_obstacles": 5,
+      "blocked": false,
+      "episodes": 139
+    },
+    {
+      "stage": 2,
+      "num_obstacles": 1,
+      "blocked": false,
+      "episodes": 202
+    },
+    {
+      "stage": 2,
+      "num_obstacles": 2,
+      "blocked": false,
+      "episodes": 181
+    },
+    {
+      "stage": 2,
+      "num_obstacles": 3,
+      "blocked": false,
+      "episodes": 223
+    },
+    {
+      "stage": 2,
+      "num_obstacles": 4,
+      "blocked": false,
+      "episodes": 240
+    },
+    {
+      "stage": 2,
+      "num_obstacles": 5,
+      "blocked": false,
+      "episodes": 234
+    }
+  ],
+  "final": {
+    "implementation": "guide_reconstruction_v1",
+    "regime": "far_curriculum_1.0",
+    "blocked_only": false,
+    "force_unblocked_normal": true,
+    "evaluation_config": "/home/sustech/panda_sac_project/configs/panda_v14_aligned.yaml",
+    "evaluation_config_sha256": "332835afa881102b3b6b73cfbcda89790fc3b245ec3154d94cf71bf3aa647813",
+    "groups": [
+      {
+        "num_obstacles": 1,
+        "episodes": 20,
+        "success_rate": 0.9,
+        "reach_rate": 0.95,
+        "no_collision_rate": 0.95,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.9944000000000001,
+        "mean_accuracy": 0.1464,
+        "final_distance_mean": 0.09961594312827486,
+        "min_distance_mean": 0.22230181285698247,
+        "position_rmse_mean": 0.1242142210487236,
+        "return_mean": -70.21146902647993
+      },
+      {
+        "num_obstacles": 2,
+        "episodes": 20,
+        "success_rate": 0.75,
+        "reach_rate": 0.85,
+        "no_collision_rate": 0.9,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.9720000000000001,
+        "mean_accuracy": 0.1034,
+        "final_distance_mean": 0.10571777006262766,
+        "min_distance_mean": 0.1731592370862603,
+        "position_rmse_mean": 0.13479130555885616,
+        "return_mean": -151.7016185650112
+      },
+      {
+        "num_obstacles": 3,
+        "episodes": 20,
+        "success_rate": 0.35,
+        "reach_rate": 0.75,
+        "no_collision_rate": 0.6,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.8844000000000001,
+        "mean_accuracy": 0.038599999999999995,
+        "final_distance_mean": 0.14112704847334037,
+        "min_distance_mean": 0.07918224940833354,
+        "position_rmse_mean": 0.15463789540519182,
+        "return_mean": -421.8643870802733
+      },
+      {
+        "num_obstacles": 4,
+        "episodes": 20,
+        "success_rate": 0.5,
+        "reach_rate": 0.85,
+        "no_collision_rate": 0.5,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.8290000000000001,
+        "mean_accuracy": 0.0284,
+        "final_distance_mean": 0.1747599843064058,
+        "min_distance_mean": 0.07091282018062703,
+        "position_rmse_mean": 0.17112346566030423,
+        "return_mean": -589.3384583417583
+      },
+      {
+        "num_obstacles": 5,
+        "episodes": 20,
+        "success_rate": 0.3,
+        "reach_rate": 0.55,
+        "no_collision_rate": 0.5,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.7531999999999999,
+        "mean_accuracy": 0.013800000000000002,
+        "final_distance_mean": 0.17553259099421722,
+        "min_distance_mean": 0.07110197470497745,
+        "position_rmse_mean": 0.21117313466986715,
+        "return_mean": -866.9069484534866
+      }
+    ],
+    "episodes": [
+      {
+        "num_obstacles": 1,
+        "seed": 120000,
+        "steps": 250,
+        "episode_return": -282.1405409587265,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3627859192095822,
+            -0.2892681340006931,
+            0.23725999248330373
+          ],
+          "obstacles": [
+            [
+              0.5679687928693533,
+              -0.041090306023408574,
+              0.5330554752510935
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.09071653020896163,
+        "final_distance": 0.09071653020896163,
+        "min_distance_mean": 0.23910286362567626,
+        "position_rmse": 0.21305515225653093,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120001,
+        "steps": 250,
+        "episode_return": -172.77846674646236,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4561824580524576,
+            0.22670966368850437,
+            0.3325687295017563
+          ],
+          "obstacles": [
+            [
+              0.5326880622896188,
+              0.11639754054248555,
+              0.6904225167437283
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05085696084147623,
+        "final_distance": 0.07050644174775762,
+        "min_distance_mean": 0.14767724273350144,
+        "position_rmse": 0.16180971283574813,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120002,
+        "steps": 250,
+        "episode_return": 118.69548022179677,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5340782575169889,
+            -0.0012182773790159768,
+            0.7422246842481133
+          ],
+          "obstacles": [
+            [
+              0.5033837884159054,
+              -0.07685434576451333,
+              0.32446873535617315
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.364,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.011585834514634555,
+        "final_distance": 0.013788549810057686,
+        "min_distance_mean": 0.34672809220154366,
+        "position_rmse": 0.07512926038103361,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120003,
+        "steps": 250,
+        "episode_return": 9.024436701190847,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.19208084608452264,
+            0.18042575969084984,
+            0.19598426266122299
+          ],
+          "obstacles": [
+            [
+              0.2354698585347387,
+              -0.159578719949252,
+              0.2313671702637734
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.184,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.03202758439658429,
+        "final_distance": 0.06955369574607781,
+        "min_distance_mean": 0.12890022431406017,
+        "position_rmse": 0.09714258035028958,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120004,
+        "steps": 250,
+        "episode_return": 31.338585211648084,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5175795120172887,
+            -0.08831872146648441,
+            0.2783618386841794
+          ],
+          "obstacles": [
+            [
+              0.2890708428291905,
+              -0.20901985563970216,
+              0.2678744015267841
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.164,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.034957829728702046,
+        "final_distance": 0.06111581255962627,
+        "min_distance_mean": 0.19885929985050455,
+        "position_rmse": 0.0825884040734112,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120005,
+        "steps": 250,
+        "episode_return": -139.5711422994801,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5377369849498601,
+            0.1067890937475356,
+            0.2242648208107651
+          ],
+          "obstacles": [
+            [
+              0.22334500264027357,
+              0.21133064986790404,
+              0.5445310819352431
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08692262077939211,
+        "final_distance": 0.12869190632830094,
+        "min_distance_mean": 0.10879561462544222,
+        "position_rmse": 0.14134581689983036,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120006,
+        "steps": 250,
+        "episode_return": -2.440117448830241,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2244616660958601,
+            0.08637353691676213,
+            0.20358527418879158
+          ],
+          "obstacles": [
+            [
+              0.4702687385782459,
+              0.20680185213063165,
+              0.48947834943669943
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.292,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0328095901361631,
+        "final_distance": 0.05596598942365236,
+        "min_distance_mean": 0.06672424349854385,
+        "position_rmse": 0.0856559007713664,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120007,
+        "steps": 250,
+        "episode_return": 155.44950468592577,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.360305291861591,
+            -0.21551331777732746,
+            0.7678359832966456
+          ],
+          "obstacles": [
+            [
+              0.48538988834355634,
+              0.12391817943755135,
+              0.7262565563747243
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.488,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.011213138729975014,
+        "final_distance": 0.09351172845536505,
+        "min_distance_mean": 0.2362656899529263,
+        "position_rmse": 0.08174105825162893,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120008,
+        "steps": 250,
+        "episode_return": 275.0222666305099,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3574575258749044,
+            0.20045427560556914,
+            0.71597444635786
+          ],
+          "obstacles": [
+            [
+              0.4653674128436037,
+              0.15671169538367472,
+              0.4510626107882566
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.768,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.033422829635500924,
+        "final_distance": 0.048361107162823394,
+        "min_distance_mean": 0.21038771561156222,
+        "position_rmse": 0.06307387421957765,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120009,
+        "steps": 250,
+        "episode_return": -334.0078166647795,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3382135386840039,
+            0.13815803685529862,
+            0.18360533510373828
+          ],
+          "obstacles": [
+            [
+              0.5579984272145001,
+              0.07160452531001846,
+              0.43226054605464287
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08114800469448012,
+        "final_distance": 0.2958980976874329,
+        "min_distance_mean": 0.17811390889571294,
+        "position_rmse": 0.229938741709279,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120010,
+        "steps": 250,
+        "episode_return": -172.21363263723285,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4875473126122313,
+            -0.27829226275010066,
+            0.5485053963354842
+          ],
+          "obstacles": [
+            [
+              0.42559844008917086,
+              0.11707540328256372,
+              0.7185928611388456
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.12337829598547342,
+        "final_distance": 0.17013790961115535,
+        "min_distance_mean": 0.221727807199821,
+        "position_rmse": 0.16687640674729493,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120011,
+        "steps": 250,
+        "episode_return": 62.02404720861898,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3746123196789648,
+            0.05672305144232495,
+            0.1908428815708602
+          ],
+          "obstacles": [
+            [
+              0.2940914383206451,
+              -0.21700283401223366,
+              0.5900967605221841
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.244,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.03426341214477916,
+        "final_distance": 0.10343192440082469,
+        "min_distance_mean": 0.1969508346738481,
+        "position_rmse": 0.0808922082891007,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120012,
+        "steps": 250,
+        "episode_return": -146.3476464269541,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.22178290693206365,
+            -0.2973544526164357,
+            0.37308935449147373
+          ],
+          "obstacles": [
+            [
+              0.45842732025577937,
+              -0.27002808392416167,
+              0.2843335637819308
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08186549867528274,
+        "final_distance": 0.18219373743561804,
+        "min_distance_mean": 0.2576975127416332,
+        "position_rmse": 0.1549553027685985,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120013,
+        "steps": 250,
+        "episode_return": -55.78281278321867,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.28490797198123086,
+            0.23894342439224428,
+            0.6721650431240085
+          ],
+          "obstacles": [
+            [
+              0.49962079526783265,
+              -0.07363436365995354,
+              0.7326171081405632
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05607985769399283,
+        "final_distance": 0.09796465221192127,
+        "min_distance_mean": 0.29343496988566337,
+        "position_rmse": 0.10362949196475112,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120014,
+        "steps": 250,
+        "episode_return": 23.279457842252825,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4091271726753596,
+            -0.2475737581906805,
+            0.7048957912481526
+          ],
+          "obstacles": [
+            [
+              0.48182481945615463,
+              0.17799200300684392,
+              0.48226918976349487
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.184,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04374226437658465,
+        "final_distance": 0.04374226437658465,
+        "min_distance_mean": 0.32918566926106146,
+        "position_rmse": 0.09748022370564471,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120015,
+        "steps": 250,
+        "episode_return": -234.61084880560753,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.19913592127790758,
+            -0.305417907673904,
+            0.33804051655955475
+          ],
+          "obstacles": [
+            [
+              0.5198192537782645,
+              0.10749020107866042,
+              0.4811121075783116
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.053156551077808104,
+        "final_distance": 0.08057004501583469,
+        "min_distance_mean": 0.39972429855199265,
+        "position_rmse": 0.19554011962544027,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120016,
+        "steps": 250,
+        "episode_return": -312.64897862783687,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5740958000256007,
+            0.15325426934861336,
+            0.349266249055845
+          ],
+          "obstacles": [
+            [
+              0.6504903697516917,
+              0.011237709961069792,
+              0.46811327495432153
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.888,
+        "accuracy": 0.224,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0319546240541404,
+        "final_distance": 0.052749673484193044,
+        "min_distance_mean": 0.04474364443436483,
+        "position_rmse": 0.10618948818610452,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120017,
+        "steps": 250,
+        "episode_return": -50.14398752597143,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2611434237511905,
+            0.31950612390006244,
+            0.3948417741444913
+          ],
+          "obstacles": [
+            [
+              0.5222815990511556,
+              -0.14933801339131086,
+              0.343903404953411
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05580993751010624,
+        "final_distance": 0.100636765831591,
+        "min_distance_mean": 0.3842326772530406,
+        "position_rmse": 0.10059950474596208,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120018,
+        "steps": 250,
+        "episode_return": -129.56841779886125,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.24163570581377952,
+            -0.3306153240107143,
+            0.4429053371082118
+          ],
+          "obstacles": [
+            [
+              0.49183183903926475,
+              -0.09920760092011738,
+              0.5663440081638266
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06648169814630596,
+        "final_distance": 0.12443092386844339,
+        "min_distance_mean": 0.24898443024287972,
+        "position_rmse": 0.14707496232668846,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 120019,
+        "steps": 250,
+        "episode_return": -46.80875030758063,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3539416851031894,
+            -0.34118713430539166,
+            0.545468342944218
+          ],
+          "obstacles": [
+            [
+              0.4986222215115187,
+              -0.04659190739732999,
+              0.44446847091231223
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.016,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04909645276342475,
+        "final_distance": 0.1083511071992756,
+        "min_distance_mean": 0.20779951758587106,
+        "position_rmse": 0.09956621086619043,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220000,
+        "steps": 250,
+        "episode_return": -172.06202485966045,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2002930926519168,
+            0.3267354829757805,
+            0.3677326025329617
+          ],
+          "obstacles": [
+            [
+              0.28120727557457686,
+              -0.009338271051411717,
+              0.22139619732258786
+            ],
+            [
+              0.4521735021883886,
+              -0.08060175643750275,
+              0.4510547489149078
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.12224381949560811,
+        "final_distance": 0.16105359502343447,
+        "min_distance_mean": 0.19534765416518657,
+        "position_rmse": 0.16612491317161487,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220001,
+        "steps": 250,
+        "episode_return": 114.70738584301522,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6747683337583875,
+            -0.05261681374820104,
+            0.5839626263497237
+          ],
+          "obstacles": [
+            [
+              0.6774055787940144,
+              0.21582631212741965,
+              0.6232949298875718
+            ],
+            [
+              0.5731973244905068,
+              -0.13017126303906934,
+              0.3369489874020563
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.46,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.02656703946862633,
+        "final_distance": 0.04432773181953268,
+        "min_distance_mean": 0.1441887643616449,
+        "position_rmse": 0.0949016419072562,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220002,
+        "steps": 250,
+        "episode_return": -72.47882674339944,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6457337447496754,
+            0.091244815846578,
+            0.6294348762408315
+          ],
+          "obstacles": [
+            [
+              0.5564702941590782,
+              -0.08267036082218493,
+              0.338823369312576
+            ],
+            [
+              0.3857059636207939,
+              -0.21364315972788483,
+              0.5798040408978162
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07329452796115102,
+        "final_distance": 0.10210226441237785,
+        "min_distance_mean": 0.22798615934355626,
+        "position_rmse": 0.11268256240338452,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220003,
+        "steps": 250,
+        "episode_return": -96.49719856509957,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5512515339766516,
+            -0.1802764997329077,
+            0.6008700409625325
+          ],
+          "obstacles": [
+            [
+              0.41658063205442275,
+              -0.3295159044184992,
+              0.46226750111396864
+            ],
+            [
+              0.2512237926015372,
+              -0.3390015879060526,
+              0.4345267926236054
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0575944405846423,
+        "final_distance": 0.17078215943418562,
+        "min_distance_mean": 0.1967697034254785,
+        "position_rmse": 0.1265430000218815,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220004,
+        "steps": 250,
+        "episode_return": -174.0782737510622,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3109907430165899,
+            0.26876370549308065,
+            0.3372901417983525
+          ],
+          "obstacles": [
+            [
+              0.3492444587043768,
+              -0.2067753541499338,
+              0.3544440540633902
+            ],
+            [
+              0.5237571914302495,
+              0.14851358340157086,
+              0.5871478668634251
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.10683094031482819,
+        "final_distance": 0.12607843820246067,
+        "min_distance_mean": 0.21035223911156697,
+        "position_rmse": 0.1672834734495677,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220005,
+        "steps": 250,
+        "episode_return": -66.67753207240762,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3287710534970829,
+            0.16335810937805065,
+            0.7486931939469866
+          ],
+          "obstacles": [
+            [
+              0.4246289735167572,
+              0.1625985111518057,
+              0.34800681918867193
+            ],
+            [
+              0.431180324373989,
+              -0.21516996796740287,
+              0.3342400306836039
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06273596833158197,
+        "final_distance": 0.12098424979656218,
+        "min_distance_mean": 0.25866241393624473,
+        "position_rmse": 0.11089796991367763,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220006,
+        "steps": 250,
+        "episode_return": -73.15928557548456,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6831473071878167,
+            0.04731611259072766,
+            0.5500020705487728
+          ],
+          "obstacles": [
+            [
+              0.5388311079661454,
+              0.2383671467697441,
+              0.3643250290803182
+            ],
+            [
+              0.6339830509664206,
+              0.10490462134695103,
+              0.2907557460517649
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.012,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04972852881962256,
+        "final_distance": 0.06426961384332508,
+        "min_distance_mean": 0.1971665470476913,
+        "position_rmse": 0.11705217345586785,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220007,
+        "steps": 250,
+        "episode_return": -139.9614024817544,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2719692860617688,
+            -0.3254368276025103,
+            0.5541755622692601
+          ],
+          "obstacles": [
+            [
+              0.5030994944017683,
+              -0.2250830643278163,
+              0.4756451220087009
+            ],
+            [
+              0.3806864774660382,
+              0.059460539558649717,
+              0.31959747381844245
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06263569127170177,
+        "final_distance": 0.20574835220900362,
+        "min_distance_mean": 0.15297918669677293,
+        "position_rmse": 0.14851824509030778,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220008,
+        "steps": 250,
+        "episode_return": 325.3141972964756,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5978431360860259,
+            0.07166113579618598,
+            0.7472256790948665
+          ],
+          "obstacles": [
+            [
+              0.6742889636580623,
+              0.037032261842265185,
+              0.2895243031271887
+            ],
+            [
+              0.5972682526829107,
+              -0.10427915512409774,
+              0.5188811702964589
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.912,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.012826871345535586,
+        "final_distance": 0.028228639587398737,
+        "min_distance_mean": 0.22551315123555818,
+        "position_rmse": 0.0741260963607054,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220009,
+        "steps": 250,
+        "episode_return": -142.2269398934226,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3765137332665684,
+            0.3207613286954289,
+            0.31805097064331556
+          ],
+          "obstacles": [
+            [
+              0.5374756068291267,
+              -0.0007697008835073071,
+              0.6742320098722009
+            ],
+            [
+              0.5318831306187161,
+              0.23849008141212477,
+              0.5480813168511643
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07335131659607015,
+        "final_distance": 0.10055014935055118,
+        "min_distance_mean": 0.11417119861610223,
+        "position_rmse": 0.1413124988220419,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220010,
+        "steps": 250,
+        "episode_return": -118.74907311235266,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4623800452213068,
+            0.35897675393620626,
+            0.4287978147078209
+          ],
+          "obstacles": [
+            [
+              0.6390758564999094,
+              -0.10278936208613663,
+              0.6955205067156488
+            ],
+            [
+              0.5772988736104984,
+              0.136017374906464,
+              0.3545763696335267
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06161731602050366,
+        "final_distance": 0.08513552353413952,
+        "min_distance_mean": 0.253913591729416,
+        "position_rmse": 0.1421784147474727,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220011,
+        "steps": 250,
+        "episode_return": -492.4748805328121,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5241342368189845,
+            -0.13844495071511634,
+            0.22080263748751922
+          ],
+          "obstacles": [
+            [
+              0.5042200045879762,
+              -0.2773803547567856,
+              0.39332444657574867
+            ],
+            [
+              0.5593405727843502,
+              0.076368123934828,
+              0.4273126570297447
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.78,
+        "accuracy": 0.292,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.02717633194843846,
+        "final_distance": 0.03216330167479986,
+        "min_distance_mean": 0.026522150633762533,
+        "position_rmse": 0.0996750157910442,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220012,
+        "steps": 250,
+        "episode_return": 59.094777446260665,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.622838132554885,
+            -0.0248129827725888,
+            0.5387892569813032
+          ],
+          "obstacles": [
+            [
+              0.6315976606617818,
+              -0.24138792592712555,
+              0.5578545969301847
+            ],
+            [
+              0.44859347248004866,
+              0.19854593973866178,
+              0.43692334984872033
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.268,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.023596704261105435,
+        "final_distance": 0.040969247479706324,
+        "min_distance_mean": 0.1293541663538122,
+        "position_rmse": 0.08063593593736983,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220013,
+        "steps": 250,
+        "episode_return": -540.4399253789356,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3899996597691284,
+            -0.3256380509639816,
+            0.45894313644819656
+          ],
+          "obstacles": [
+            [
+              0.5606839287376103,
+              0.08277487601940081,
+              0.7062999355326367
+            ],
+            [
+              0.5532549120035866,
+              0.1727654199550167,
+              0.4764016274014522
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.14389246317450832,
+        "final_distance": 0.2959382787679864,
+        "min_distance_mean": 0.3631692042111965,
+        "position_rmse": 0.29369435351229894,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220014,
+        "steps": 250,
+        "episode_return": -92.80351850118915,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6043622531288777,
+            -0.059084924745808565,
+            0.31984855964387643
+          ],
+          "obstacles": [
+            [
+              0.553795098878549,
+              -0.21384755665318597,
+              0.3315059390907073
+            ],
+            [
+              0.30182157703679435,
+              -0.1847526403719837,
+              0.389897656327751
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0608094876829206,
+        "final_distance": 0.1101134697740611,
+        "min_distance_mean": 0.08685834600808004,
+        "position_rmse": 0.09892128425911562,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220015,
+        "steps": 250,
+        "episode_return": -74.24080624069553,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6152092594162238,
+            0.22225332010319918,
+            0.3966282359922517
+          ],
+          "obstacles": [
+            [
+              0.5531743997713654,
+              0.3834342131344811,
+              0.21998180504595594
+            ],
+            [
+              0.463117705082439,
+              -0.181746910380507,
+              0.6014503915206602
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05364227625599107,
+        "final_distance": 0.06945809333777064,
+        "min_distance_mean": 0.19075710024048861,
+        "position_rmse": 0.11437549435562809,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220016,
+        "steps": 250,
+        "episode_return": -149.50990791681835,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.258564757294313,
+            0.31189826980911284,
+            0.5480756005326358
+          ],
+          "obstacles": [
+            [
+              0.3397782831297722,
+              0.18670264799199612,
+              0.3137571969331995
+            ],
+            [
+              0.43031243682964715,
+              -0.16993121149008455,
+              0.7219658984523237
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07334472965944434,
+        "final_distance": 0.08724061914437257,
+        "min_distance_mean": 0.19470644618638674,
+        "position_rmse": 0.15610468390212592,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220017,
+        "steps": 250,
+        "episode_return": -221.23817083909273,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4078057720780191,
+            -0.2943157315055857,
+            0.34365315765507143
+          ],
+          "obstacles": [
+            [
+              0.603662380896571,
+              -0.36618081936201463,
+              0.6193991108843614
+            ],
+            [
+              0.6038992060134056,
+              0.03392313820071191,
+              0.33310198125339213
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.028,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.02902070031754585,
+        "final_distance": 0.13895088244712642,
+        "min_distance_mean": 0.17451886778147468,
+        "position_rmse": 0.1900011390632177,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220018,
+        "steps": 250,
+        "episode_return": -881.6875910595471,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4629735894217979,
+            -0.19044372142403335,
+            0.7158644880788442
+          ],
+          "obstacles": [
+            [
+              0.2885166174313149,
+              -0.21003700602385192,
+              0.7209952686174474
+            ],
+            [
+              0.5977509674264186,
+              -0.07997869920689404,
+              0.592152816351265
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.66,
+        "accuracy": 0.004,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04986195548992396,
+        "final_distance": 0.07157303630060219,
+        "min_distance_mean": 0.02438841286728165,
+        "position_rmse": 0.18164734395638954,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 220019,
+        "steps": 250,
+        "episode_return": -24.863374362241412,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4804851531300783,
+            0.2578097650461145,
+            0.34504988608213605
+          ],
+          "obstacles": [
+            [
+              0.35835737165283565,
+              0.07272813276120563,
+              0.22329667255838623
+            ],
+            [
+              0.48394372814804665,
+              0.10596390049612506,
+              0.2360289770727197
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.092,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04335368806378116,
+        "final_distance": 0.05868775511315604,
+        "min_distance_mean": 0.09585943777350467,
+        "position_rmse": 0.07914987105615581,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320000,
+        "steps": 250,
+        "episode_return": -164.49173712458554,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6126365451241419,
+            0.15292527423642385,
+            0.5061832151212798
+          ],
+          "obstacles": [
+            [
+              0.6021147321898214,
+              -0.05542849532183611,
+              0.4808990375030527
+            ],
+            [
+              0.45563925449707166,
+              -0.19636240141700523,
+              0.6459476971193063
+            ],
+            [
+              0.4398123007889021,
+              0.2927828232556563,
+              0.27053885335648753
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.11356653919420068,
+        "final_distance": 0.1777417616661959,
+        "min_distance_mean": 0.13480854424044658,
+        "position_rmse": 0.15626377661216448,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320001,
+        "steps": 250,
+        "episode_return": -195.47341389909835,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.48859247362579145,
+            -0.15157600578617572,
+            0.23533611100877944
+          ],
+          "obstacles": [
+            [
+              0.6560474543642784,
+              0.19541228536422256,
+              0.564732365573274
+            ],
+            [
+              0.35136108925796466,
+              -0.23039424460159064,
+              0.522111399813483
+            ],
+            [
+              0.6848892631095279,
+              -0.23049985097760306,
+              0.6862618703149297
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.992,
+        "accuracy": 0.02,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.044563572641148956,
+        "final_distance": 0.09115311789533966,
+        "min_distance_mean": 0.06161541784490484,
+        "position_rmse": 0.12715567248498588,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320002,
+        "steps": 250,
+        "episode_return": -98.11143149317994,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5938803023418544,
+            -0.12070298204333459,
+            0.6337041494065828
+          ],
+          "obstacles": [
+            [
+              0.6802934872502396,
+              -0.26139426837323,
+              0.3284808981130541
+            ],
+            [
+              0.6384835057632716,
+              0.02608124519675309,
+              0.5219466398991535
+            ],
+            [
+              0.2422552698990074,
+              -0.30951441222024245,
+              0.45213087205998764
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07303882147510357,
+        "final_distance": 0.17608353355659018,
+        "min_distance_mean": 0.15679725263686095,
+        "position_rmse": 0.12468367189120087,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320003,
+        "steps": 250,
+        "episode_return": -357.92506826951865,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6526213451238326,
+            -0.038710714631844306,
+            0.299556281246973
+          ],
+          "obstacles": [
+            [
+              0.5716133562815986,
+              -0.17202307762982535,
+              0.546724112678266
+            ],
+            [
+              0.48983931096676236,
+              0.18529558189087336,
+              0.5017482017616558
+            ],
+            [
+              0.37534735337431263,
+              -0.2275512416682858,
+              0.3103159543076736
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.868,
+        "accuracy": 0.344,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.019112982485125177,
+        "final_distance": 0.04913634770720928,
+        "min_distance_mean": 0.033250980529229576,
+        "position_rmse": 0.12008569555041634,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320004,
+        "steps": 250,
+        "episode_return": -219.29256673891604,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.45550599959371174,
+            0.2751027756036075,
+            0.513492509992566
+          ],
+          "obstacles": [
+            [
+              0.38685752502428394,
+              0.27144819638647366,
+              0.27586439590440315
+            ],
+            [
+              0.4838892480704148,
+              -0.17346657639034746,
+              0.5647863964151155
+            ],
+            [
+              0.6217562128872046,
+              0.053453581202097894,
+              0.6275624065718429
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05355492807131938,
+        "final_distance": 0.08934869573911453,
+        "min_distance_mean": 0.08983330266465775,
+        "position_rmse": 0.16220978286140728,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320005,
+        "steps": 250,
+        "episode_return": -195.91552311342036,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.32160430834858506,
+            -0.28310884167736255,
+            0.6239674316382755
+          ],
+          "obstacles": [
+            [
+              0.2792919838741824,
+              0.1895148238943637,
+              0.27619246085909105
+            ],
+            [
+              0.3857908522758498,
+              0.1684485174392203,
+              0.36427566033369985
+            ],
+            [
+              0.3368460467005832,
+              -0.1910106669219794,
+              0.38564129197188435
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.11540137971645015,
+        "final_distance": 0.17541172213459916,
+        "min_distance_mean": 0.172133886649659,
+        "position_rmse": 0.17433785121495113,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320006,
+        "steps": 250,
+        "episode_return": -62.87158338070283,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5052895668581049,
+            -0.10254953170657556,
+            0.7019288449236142
+          ],
+          "obstacles": [
+            [
+              0.3503632724810813,
+              0.1186852763073753,
+              0.309651171152021
+            ],
+            [
+              0.6463771680698959,
+              -0.2676124212811435,
+              0.7041032708605802
+            ],
+            [
+              0.6317945736900098,
+              0.19904934803510005,
+              0.6847117247406889
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.053654173519301594,
+        "final_distance": 0.10500443142870107,
+        "min_distance_mean": 0.12386550441971567,
+        "position_rmse": 0.09304513289071271,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320007,
+        "steps": 250,
+        "episode_return": -136.26520936977366,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.18438638261604587,
+            0.3110076002340044,
+            0.437953277194279
+          ],
+          "obstacles": [
+            [
+              0.3236263052177594,
+              0.008757817687143482,
+              0.24375397236796564
+            ],
+            [
+              0.3173067386374059,
+              -0.21870787299929387,
+              0.23892775517097917
+            ],
+            [
+              0.3558820258675748,
+              0.3048957477600125,
+              0.6617420654763886
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05106320054821796,
+        "final_distance": 0.09248500309733508,
+        "min_distance_mean": 0.12646742067687053,
+        "position_rmse": 0.1348117647526817,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320008,
+        "steps": 250,
+        "episode_return": -296.44624951257407,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6224778326367255,
+            -0.14566301173799945,
+            0.44994842865445056
+          ],
+          "obstacles": [
+            [
+              0.2696164141162978,
+              -0.20589605960028243,
+              0.4770408818583378
+            ],
+            [
+              0.5983558531399906,
+              0.07497546858924253,
+              0.46788990696717836
+            ],
+            [
+              0.6556231382325511,
+              0.11288814549526299,
+              0.5768828663841356
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.14700173815255066,
+        "final_distance": 0.17788438122033956,
+        "min_distance_mean": 0.08682744992946288,
+        "position_rmse": 0.19424137303778966,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320009,
+        "steps": 250,
+        "episode_return": -1206.4606526485002,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.30343570384978963,
+            -0.31552633295097426,
+            0.3567622898252515
+          ],
+          "obstacles": [
+            [
+              0.22191140246214433,
+              0.03032609236747108,
+              0.33804423450315746
+            ],
+            [
+              0.4747654721011505,
+              -0.2767935294835703,
+              0.5765988018135648
+            ],
+            [
+              0.5041080017666655,
+              -0.1304725515296848,
+              0.43563028131817716
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.352,
+        "accuracy": 0.052,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.044794523929333724,
+        "final_distance": 0.1346592963116711,
+        "min_distance_mean": 0.01736353304710064,
+        "position_rmse": 0.1271893908508913,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320010,
+        "steps": 250,
+        "episode_return": -67.47333426397832,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3116557915469072,
+            -0.3298852371113236,
+            0.6276340737057167
+          ],
+          "obstacles": [
+            [
+              0.4960768468378274,
+              -0.26419790153344186,
+              0.6627407925511363
+            ],
+            [
+              0.4520825956633614,
+              -0.10403811793147316,
+              0.5271020291544941
+            ],
+            [
+              0.4900605812442447,
+              -0.03700973826646481,
+              0.3505904670588935
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.216,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.01634935148495481,
+        "final_distance": 0.09376371571523046,
+        "min_distance_mean": 0.06134527043197907,
+        "position_rmse": 0.09384614446598319,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320011,
+        "steps": 250,
+        "episode_return": -549.200882794337,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5493467361650265,
+            0.1461768252533047,
+            0.37269087983040095
+          ],
+          "obstacles": [
+            [
+              0.3245667700758481,
+              0.14842185002174488,
+              0.2603778941941311
+            ],
+            [
+              0.5658928708353186,
+              0.06709085191267525,
+              0.639973667303925
+            ],
+            [
+              0.24025610125067615,
+              0.26295601574130856,
+              0.2374903770945614
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.16528626616255224,
+        "final_distance": 0.29783768195320903,
+        "min_distance_mean": 0.08892503684638413,
+        "position_rmse": 0.28084222975985335,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320012,
+        "steps": 250,
+        "episode_return": -1061.7694375360572,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.33572964709028874,
+            0.3580169788617363,
+            0.4254808491335735
+          ],
+          "obstacles": [
+            [
+              0.4937191775768308,
+              0.3326250338574188,
+              0.3706238112805782
+            ],
+            [
+              0.48411346513736964,
+              0.2129033387717887,
+              0.38311224989745074
+            ],
+            [
+              0.2814581827324719,
+              -0.0006934528210042756,
+              0.36142299989877424
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.54,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07285762477738547,
+        "final_distance": 0.07788147862419388,
+        "min_distance_mean": 0.015928742998736777,
+        "position_rmse": 0.1256795024399053,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320013,
+        "steps": 250,
+        "episode_return": -135.69303564078623,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6016511272387408,
+            -0.20069912685119345,
+            0.6460820297884218
+          ],
+          "obstacles": [
+            [
+              0.5651243602939648,
+              0.06995947572043837,
+              0.27586096994161446
+            ],
+            [
+              0.28305572480536334,
+              0.20804145127145002,
+              0.35888547075524946
+            ],
+            [
+              0.6581739507176999,
+              0.06597348730596408,
+              0.6387809379359874
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05026290087925968,
+        "final_distance": 0.17086939006864846,
+        "min_distance_mean": 0.09377598499378907,
+        "position_rmse": 0.12370690563284012,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320014,
+        "steps": 250,
+        "episode_return": -788.631455183394,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4609015151417939,
+            -0.12864374658522065,
+            0.2637319052108299
+          ],
+          "obstacles": [
+            [
+              0.2949479771848762,
+              -0.29675238518228325,
+              0.43673431882556646
+            ],
+            [
+              0.5950423573158837,
+              -0.03882268255077892,
+              0.6117992588580726
+            ],
+            [
+              0.6297284709316728,
+              0.2058341906058736,
+              0.5510403887345152
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.2792390893668149,
+        "final_distance": 0.32991984218472326,
+        "min_distance_mean": 0.048373214284169117,
+        "position_rmse": 0.31385134769020334,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320015,
+        "steps": 250,
+        "episode_return": -269.2634017267456,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5191881174719319,
+            -0.15675459592610094,
+            0.2815700766121145
+          ],
+          "obstacles": [
+            [
+              0.6347229796306911,
+              0.12015389177644159,
+              0.28942374485458555
+            ],
+            [
+              0.585776694742326,
+              -0.14528597871388604,
+              0.49551665839306025
+            ],
+            [
+              0.4870359934387416,
+              -0.24502235982749782,
+              0.5004111937451796
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.972,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08787521992186895,
+        "final_distance": 0.1095387948102762,
+        "min_distance_mean": 0.07055717997047416,
+        "position_rmse": 0.13149400158954738,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320016,
+        "steps": 250,
+        "episode_return": -1100.2608152592315,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4837521175309303,
+            -0.09895903500932617,
+            0.20445354190963666
+          ],
+          "obstacles": [
+            [
+              0.4457512622782005,
+              -0.07264880573409685,
+              0.45264581770588286
+            ],
+            [
+              0.23364754015235403,
+              -0.1908694416409959,
+              0.33075111405666796
+            ],
+            [
+              0.2567100861904484,
+              0.17305096999791475,
+              0.23877787124481015
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.548,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08465382419583208,
+        "final_distance": 0.08465382419583208,
+        "min_distance_mean": 0.0183771798039526,
+        "position_rmse": 0.19189853613024657,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320017,
+        "steps": 250,
+        "episode_return": -831.4415504462849,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6434360621329234,
+            0.11485250863040326,
+            0.6293910460048394
+          ],
+          "obstacles": [
+            [
+              0.5939534911115333,
+              -0.048425380556858244,
+              0.36495193469598025
+            ],
+            [
+              0.35459038673331944,
+              0.2436874740808234,
+              0.6458583605001205
+            ],
+            [
+              0.6005245140918736,
+              -0.18790657183321569,
+              0.46921498579069987
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.608,
+        "accuracy": 0.14,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04171182726768843,
+        "final_distance": 0.12054268129222766,
+        "min_distance_mean": 0.01090761674790375,
+        "position_rmse": 0.12152246120897103,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320018,
+        "steps": 250,
+        "episode_return": -181.74007799183684,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4095369840465734,
+            0.3225698243237487,
+            0.3938672841622997
+          ],
+          "obstacles": [
+            [
+              0.36509294512171475,
+              0.0005180542711693548,
+              0.2992022481469838
+            ],
+            [
+              0.3081029144061553,
+              -0.13510609817732872,
+              0.23522352359983115
+            ],
+            [
+              0.6175499751214703,
+              0.3371306490407906,
+              0.4376180599254659
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08209946317314787,
+        "final_distance": 0.11495904996916782,
+        "min_distance_mean": 0.11807961077596202,
+        "position_rmse": 0.16082161464231887,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 320019,
+        "steps": 250,
+        "episode_return": -518.5603152125434,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.521141404851851,
+            -0.21577144312325688,
+            0.5006778630054057
+          ],
+          "obstacles": [
+            [
+              0.5744146674312823,
+              0.10266251007121774,
+              0.31488862758810743
+            ],
+            [
+              0.23097979301560104,
+              -0.33645980378143703,
+              0.5832729369072965
+            ],
+            [
+              0.5928074939709902,
+              -0.022082889536302164,
+              0.6045424791884022
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.808,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06416541985452028,
+        "final_distance": 0.15366621989620344,
+        "min_distance_mean": 0.05441185867441125,
+        "position_rmse": 0.13507105239676598,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420000,
+        "steps": 250,
+        "episode_return": -162.70889124718946,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.26496487033438315,
+            0.33917265251376016,
+            0.6435940489044704
+          ],
+          "obstacles": [
+            [
+              0.34192603216197043,
+              0.3735486965948893,
+              0.3395122974162287
+            ],
+            [
+              0.2755372687376777,
+              0.07878147847367142,
+              0.26854964466595677
+            ],
+            [
+              0.40645833337739556,
+              0.09291517323997164,
+              0.37952450144810984
+            ],
+            [
+              0.5173421710128883,
+              -0.1507569426375302,
+              0.33764547158429964
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.024,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04188700117464928,
+        "final_distance": 0.08659145121850037,
+        "min_distance_mean": 0.18221353767425655,
+        "position_rmse": 0.16534692567618775,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420001,
+        "steps": 250,
+        "episode_return": -1015.8704339278703,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5304600260236094,
+            0.003108360427026495,
+            0.19380618351842288
+          ],
+          "obstacles": [
+            [
+              0.6351983656434782,
+              0.12659153098368278,
+              0.6837031483320848
+            ],
+            [
+              0.25364149364184624,
+              0.06324549035471524,
+              0.277422977305415
+            ],
+            [
+              0.37646664906815197,
+              -0.1444966161440026,
+              0.33416472622607535
+            ],
+            [
+              0.49872585906681866,
+              -0.09657584838892615,
+              0.44463457138674856
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.832,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06095918780018939,
+        "final_distance": 0.44933688611802924,
+        "min_distance_mean": 0.027085409042427573,
+        "position_rmse": 0.2743838271265789,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420002,
+        "steps": 250,
+        "episode_return": -1217.682037476707,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4384490504328178,
+            0.3070957214725767,
+            0.3543220769041536
+          ],
+          "obstacles": [
+            [
+              0.2957114920868692,
+              0.2940679979768135,
+              0.6160565183413799
+            ],
+            [
+              0.2611414772921654,
+              0.381773451757472,
+              0.38541878654503137
+            ],
+            [
+              0.2644449150549172,
+              0.14948224100579213,
+              0.2766925258965812
+            ],
+            [
+              0.553520965352324,
+              0.28522027811178485,
+              0.6769449587279665
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.472,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08711036105523154,
+        "final_distance": 0.21798235152992465,
+        "min_distance_mean": 0.012768592621303676,
+        "position_rmse": 0.1843737062596296,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420003,
+        "steps": 250,
+        "episode_return": -729.2676918147098,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5848062311355958,
+            0.2529721171064942,
+            0.4663838009125759
+          ],
+          "obstacles": [
+            [
+              0.3965399439527595,
+              0.3417596173042675,
+              0.35428797321062827
+            ],
+            [
+              0.608104803850028,
+              -0.12239781122801108,
+              0.44040220961793514
+            ],
+            [
+              0.4955692550878674,
+              0.15521446294500893,
+              0.2580124918232228
+            ],
+            [
+              0.5424495978483637,
+              0.2768935727648567,
+              0.6230909961021487
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.644,
+        "accuracy": 0.04,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.020799824824502128,
+        "final_distance": 0.12669358227603492,
+        "min_distance_mean": 0.03283997703414842,
+        "position_rmse": 0.1133763667907531,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420004,
+        "steps": 250,
+        "episode_return": -66.81582270059121,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.321247192457993,
+            -0.24721417927982764,
+            0.2916732006529482
+          ],
+          "obstacles": [
+            [
+              0.49394951786916796,
+              -0.2847188038414893,
+              0.5165277299966142
+            ],
+            [
+              0.4954317290667448,
+              -0.1893654958633077,
+              0.31742145997048793
+            ],
+            [
+              0.506636064630549,
+              0.09468474154615664,
+              0.3463553199187405
+            ],
+            [
+              0.49877471869252044,
+              -0.30756870370492195,
+              0.2466721490096302
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.096,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04764020219032,
+        "final_distance": 0.1369649162562428,
+        "min_distance_mean": 0.12053269382534473,
+        "position_rmse": 0.1149048494131459,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420005,
+        "steps": 250,
+        "episode_return": -781.7762104734287,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6233256574770865,
+            -0.08069405104410232,
+            0.3871555781573761
+          ],
+          "obstacles": [
+            [
+              0.6392518965136686,
+              0.1877164744055994,
+              0.6800802770324005
+            ],
+            [
+              0.46658195742728503,
+              0.16745777413020052,
+              0.29973828173378536
+            ],
+            [
+              0.41926587199949905,
+              -0.26132503203811264,
+              0.5594647671628848
+            ],
+            [
+              0.577535503120285,
+              0.03409431379105654,
+              0.5334267926166585
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.772,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.09869093199022917,
+        "final_distance": 0.18363000407755573,
+        "min_distance_mean": 0.03510232688464378,
+        "position_rmse": 0.205593603464378,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420006,
+        "steps": 250,
+        "episode_return": -201.65160829360096,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5325991196444878,
+            0.2047609341869437,
+            0.6128185439158992
+          ],
+          "obstacles": [
+            [
+              0.3098963092687713,
+              0.3494616164936126,
+              0.5247694122875821
+            ],
+            [
+              0.6081825984560268,
+              -0.20284716014406912,
+              0.4384445646410786
+            ],
+            [
+              0.6834149192220709,
+              0.0007290837033269437,
+              0.4389792689853708
+            ],
+            [
+              0.5226628335004435,
+              0.014599696204279977,
+              0.4396769796069608
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.068,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04497148155974726,
+        "final_distance": 0.12786018132671478,
+        "min_distance_mean": 0.0799243152964434,
+        "position_rmse": 0.1497263820032182,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420007,
+        "steps": 250,
+        "episode_return": -68.96746977367037,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.49456779271575685,
+            -0.25776506848244285,
+            0.728331880398119
+          ],
+          "obstacles": [
+            [
+              0.33163798546606255,
+              -0.297168233945337,
+              0.502941269257832
+            ],
+            [
+              0.48406269155801374,
+              -0.032943136157983555,
+              0.5252244017642983
+            ],
+            [
+              0.27615743463765907,
+              -0.27071037096103934,
+              0.3546588448789434
+            ],
+            [
+              0.6062052034894879,
+              -0.2228412018492635,
+              0.4804310520174043
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.136,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04273223951625389,
+        "final_distance": 0.20941238504519652,
+        "min_distance_mean": 0.12605834727944967,
+        "position_rmse": 0.12204970210576413,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420008,
+        "steps": 250,
+        "episode_return": -363.8104256101323,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2807477887167787,
+            0.17421023920891787,
+            0.2010107743314724
+          ],
+          "obstacles": [
+            [
+              0.46557078979118294,
+              0.14598285115231616,
+              0.6369785024174087
+            ],
+            [
+              0.46760805682840745,
+              0.2243289514690163,
+              0.34136061064526513
+            ],
+            [
+              0.2384817852570639,
+              -0.19284981035929588,
+              0.46501251250881137
+            ],
+            [
+              0.34032432786001376,
+              0.38300226960360473,
+              0.6328414771279923
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05693793798602852,
+        "final_distance": 0.28544979159326084,
+        "min_distance_mean": 0.07624389799105398,
+        "position_rmse": 0.20932140084276507,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420009,
+        "steps": 250,
+        "episode_return": -366.43357559334856,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4964567021502103,
+            0.26397189921640246,
+            0.6618438228166714
+          ],
+          "obstacles": [
+            [
+              0.42333425145403647,
+              0.3738332945174474,
+              0.48055703707249153
+            ],
+            [
+              0.4218927262033731,
+              0.1362303326868938,
+              0.39922998917890073
+            ],
+            [
+              0.6505853295869615,
+              0.34888106502871896,
+              0.29965605725450767
+            ],
+            [
+              0.2965902603740445,
+              0.2728474742363579,
+              0.692393701708033
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.09103208631082113,
+        "final_distance": 0.1499273962263079,
+        "min_distance_mean": 0.037040976147569876,
+        "position_rmse": 0.1566663981403514,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420010,
+        "steps": 250,
+        "episode_return": -630.086896308126,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4735319370788382,
+            -0.11439375317102932,
+            0.2224284916281244
+          ],
+          "obstacles": [
+            [
+              0.5819277510817225,
+              -0.09982100426111531,
+              0.3840992266587291
+            ],
+            [
+              0.24944119568626677,
+              -0.28778436059399665,
+              0.6840933731797746
+            ],
+            [
+              0.6277850588541569,
+              -0.275839941624014,
+              0.6822903119050764
+            ],
+            [
+              0.31916972303534147,
+              -0.23451989680508045,
+              0.39802470626377395
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.804,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.10936069247481285,
+        "final_distance": 0.1652859081907511,
+        "min_distance_mean": 0.059083469407629464,
+        "position_rmse": 0.1828095132432935,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420011,
+        "steps": 250,
+        "episode_return": -927.8760510041518,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6095019607936514,
+            0.04257279344147954,
+            0.2488472811781262
+          ],
+          "obstacles": [
+            [
+              0.5363677592655626,
+              -0.2060101443246291,
+              0.4085181582886148
+            ],
+            [
+              0.30506210990641364,
+              0.002831503673515229,
+              0.32438770860715116
+            ],
+            [
+              0.4065691648385056,
+              0.25089309016462424,
+              0.6505106530611663
+            ],
+            [
+              0.6112530619122933,
+              0.17770837836898015,
+              0.5080416690561538
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.984,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.23284614576752857,
+        "final_distance": 0.355094134829672,
+        "min_distance_mean": 0.07570193201460483,
+        "position_rmse": 0.3549498088983177,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420012,
+        "steps": 250,
+        "episode_return": -53.58548365325336,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5094155098638309,
+            -0.31748000272458876,
+            0.5222427180792397
+          ],
+          "obstacles": [
+            [
+              0.6123473964209157,
+              -0.06966274676346129,
+              0.43095044214701983
+            ],
+            [
+              0.6037687859635713,
+              -0.0008737734946924758,
+              0.29941611221784614
+            ],
+            [
+              0.4414920093248297,
+              -0.17802019533061808,
+              0.33091297101371053
+            ],
+            [
+              0.36903430908882,
+              0.05480979745769132,
+              0.27772359999850227
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.092,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.044437055447984555,
+        "final_distance": 0.09692745425882461,
+        "min_distance_mean": 0.11346150121572904,
+        "position_rmse": 0.10724081998462788,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420013,
+        "steps": 250,
+        "episode_return": -398.40113644535217,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4069511374838323,
+            -0.07426308267915029,
+            0.18028367159200542
+          ],
+          "obstacles": [
+            [
+              0.5844743461043573,
+              -0.22782404800929484,
+              0.36455889923381457
+            ],
+            [
+              0.5708711948214679,
+              -0.026079537710509193,
+              0.43622121393040403
+            ],
+            [
+              0.5925617113392553,
+              0.14161481350872246,
+              0.3303135664395648
+            ],
+            [
+              0.5435153290214104,
+              0.14772141597340532,
+              0.5009704610028923
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.09413280762318771,
+        "final_distance": 0.18252895543451297,
+        "min_distance_mean": 0.09602048598069908,
+        "position_rmse": 0.19628742882504177,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420014,
+        "steps": 250,
+        "episode_return": -215.40664705958318,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3891949442697507,
+            0.2617009951371732,
+            0.6734617537701251
+          ],
+          "obstacles": [
+            [
+              0.5590601195960331,
+              0.16796491018085755,
+              0.629785563794238
+            ],
+            [
+              0.5312149040567503,
+              0.022829845236161717,
+              0.6658731530419227
+            ],
+            [
+              0.4838660439043858,
+              -0.039060228035423444,
+              0.4177794234652654
+            ],
+            [
+              0.5330207534682903,
+              0.0036691144621115446,
+              0.2921218982983386
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.024,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.039443429370706364,
+        "final_distance": 0.08721733055234962,
+        "min_distance_mean": 0.22186135593001047,
+        "position_rmse": 0.18801279815799765,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420015,
+        "steps": 250,
+        "episode_return": -1481.488488604297,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5597906954951423,
+            -0.2546734081846309,
+            0.46174668151729975
+          ],
+          "obstacles": [
+            [
+              0.28498888315353416,
+              -0.2000693247490058,
+              0.3969835638018353
+            ],
+            [
+              0.5582186552041609,
+              0.03200617580998977,
+              0.522642610588589
+            ],
+            [
+              0.4456164852596003,
+              0.10076427354498363,
+              0.5077866527821496
+            ],
+            [
+              0.4483866533232589,
+              -0.16788215059713776,
+              0.697490368117891
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.268,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.1096433732518229,
+        "final_distance": 0.2985354268531323,
+        "min_distance_mean": 0.00895108746812517,
+        "position_rmse": 0.18660240249287913,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420016,
+        "steps": 250,
+        "episode_return": -1374.7751356865267,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5634309409339826,
+            -0.23870601215244394,
+            0.47760084797699315
+          ],
+          "obstacles": [
+            [
+              0.675562003038486,
+              -0.06829802619106101,
+              0.4829037609309049
+            ],
+            [
+              0.5022455690931812,
+              0.1143241712297387,
+              0.6462596917240966
+            ],
+            [
+              0.4930506607778997,
+              -0.06482098098847738,
+              0.5975596156448175
+            ],
+            [
+              0.37403645900248184,
+              0.21331670781733236,
+              0.3678685102495705
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.304,
+        "accuracy": 0.056,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.046485653225389244,
+        "final_distance": 0.09161384748256887,
+        "min_distance_mean": 0.003623419718454472,
+        "position_rmse": 0.11787698194151282,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420017,
+        "steps": 250,
+        "episode_return": -402.7465360254109,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5885447694973498,
+            0.22846266973286256,
+            0.4104301999308758
+          ],
+          "obstacles": [
+            [
+              0.23500757272726674,
+              -0.10278130785045475,
+              0.3684639165007859
+            ],
+            [
+              0.45234244430859244,
+              0.226683869378193,
+              0.22818014298534556
+            ],
+            [
+              0.6732061500441152,
+              0.31960584272444015,
+              0.5492802097066911
+            ],
+            [
+              0.39344170486071117,
+              0.2859204173927522,
+              0.4323751142840543
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.896,
+        "accuracy": 0.032,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04787335462305049,
+        "final_distance": 0.052804801136128794,
+        "min_distance_mean": 0.035535316580234746,
+        "position_rmse": 0.10734419631681436,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420018,
+        "steps": 250,
+        "episode_return": -239.0006018060971,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.24174757108345196,
+            -0.3456985341387935,
+            0.552247850629199
+          ],
+          "obstacles": [
+            [
+              0.2510468862511132,
+              -0.257657915439805,
+              0.38437826031596967
+            ],
+            [
+              0.2876292601789124,
+              0.1287310154391329,
+              0.27268070759472673
+            ],
+            [
+              0.40648479379255986,
+              -0.32280727654353797,
+              0.30784399972399873
+            ],
+            [
+              0.4622795114069692,
+              -0.10650283227956514,
+              0.6462899295873579
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0820903959203049,
+        "final_distance": 0.0820903959203049,
+        "min_distance_mean": 0.06643610566244641,
+        "position_rmse": 0.15506894856656298,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 420019,
+        "steps": 250,
+        "episode_return": -1088.418023331119,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5852838286847284,
+            0.18364271562774107,
+            0.5757438004763588
+          ],
+          "obstacles": [
+            [
+              0.5752075589128913,
+              0.33124880117413913,
+              0.49303058960957236
+            ],
+            [
+              0.4278889885631111,
+              0.3300334249922988,
+              0.6651965702955691
+            ],
+            [
+              0.5157421860206942,
+              -0.08256650270752702,
+              0.4224910882698648
+            ],
+            [
+              0.31958183083352243,
+              0.25119287781531074,
+              0.6303223844453725
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.604,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0761756903139595,
+        "final_distance": 0.10925248580210319,
+        "min_distance_mean": 0.007771655837965102,
+        "position_rmse": 0.13053325295626486,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520000,
+        "steps": 250,
+        "episode_return": -423.9180003765604,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5422732443526695,
+            -0.24248418300778843,
+            0.34577626743777523
+          ],
+          "obstacles": [
+            [
+              0.44177635676497673,
+              -0.05011482626568842,
+              0.2542228059195143
+            ],
+            [
+              0.5661467204033627,
+              -0.01137727885840445,
+              0.5664550150139841
+            ],
+            [
+              0.6562549624417209,
+              0.0439552133901725,
+              0.700990607496077
+            ],
+            [
+              0.6745439359993066,
+              -0.3268745224390536,
+              0.39540522401430667
+            ],
+            [
+              0.5459474057354271,
+              -0.2673684910019676,
+              0.5932822382566033
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07396152201153712,
+        "final_distance": 0.13734442613942985,
+        "min_distance_mean": 0.06349500461802401,
+        "position_rmse": 0.1982114937516861,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520001,
+        "steps": 250,
+        "episode_return": -178.63940094845384,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.47038055212786495,
+            0.2875378613281151,
+            0.6276744380855941
+          ],
+          "obstacles": [
+            [
+              0.5449269441110022,
+              -0.18209476243056733,
+              0.4034360499346141
+            ],
+            [
+              0.31178478324152215,
+              0.18651732851712757,
+              0.2758353601703721
+            ],
+            [
+              0.5211760696167151,
+              0.2836249127622289,
+              0.27089178523039376
+            ],
+            [
+              0.6346225150245437,
+              0.029579183556223937,
+              0.3637249439213176
+            ],
+            [
+              0.5139891198706261,
+              0.3756996416421593,
+              0.44377276036554864
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06655046331137261,
+        "final_distance": 0.1353574752283487,
+        "min_distance_mean": 0.19002996453046517,
+        "position_rmse": 0.16712535496427394,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520002,
+        "steps": 250,
+        "episode_return": -875.375067033513,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6765479593157517,
+            0.11838716668059082,
+            0.46166617885044814
+          ],
+          "obstacles": [
+            [
+              0.37256802024260743,
+              0.28626531340092565,
+              0.44402259532105004
+            ],
+            [
+              0.5395849017521019,
+              0.2972777511276402,
+              0.37560451013458707
+            ],
+            [
+              0.41900146277908223,
+              0.24036364928333662,
+              0.32014095406926757
+            ],
+            [
+              0.6081422760171629,
+              -0.07545686789841208,
+              0.34461507262090807
+            ],
+            [
+              0.5628441628610266,
+              0.24061369442324612,
+              0.5679300417073779
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.62,
+        "accuracy": 0.092,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.017627998251891267,
+        "final_distance": 0.017627998251891267,
+        "min_distance_mean": 0.01678164105306033,
+        "position_rmse": 0.12193505948477669,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520003,
+        "steps": 250,
+        "episode_return": -1394.1087982428137,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6767110226043571,
+            -0.024468094483327887,
+            0.5037267310675194
+          ],
+          "obstacles": [
+            [
+              0.48941819488629446,
+              0.031038994161977473,
+              0.40711695728709324
+            ],
+            [
+              0.4027891403262185,
+              0.21859989351175108,
+              0.4254962105894755
+            ],
+            [
+              0.6265508344213282,
+              -0.23599170613820064,
+              0.3716456503528739
+            ],
+            [
+              0.4596042425764353,
+              0.11893277904012917,
+              0.2720175369931055
+            ],
+            [
+              0.5495711037872717,
+              -0.17950933492622806,
+              0.586985510376181
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.552,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.158001585595705,
+        "final_distance": 0.17628651302341036,
+        "min_distance_mean": 0.009170601325418424,
+        "position_rmse": 0.20189763723629303,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520004,
+        "steps": 250,
+        "episode_return": -1541.7713728552758,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6907970569466672,
+            0.09932240792976799,
+            0.5360813893497285
+          ],
+          "obstacles": [
+            [
+              0.36988694106302555,
+              0.22907422344560827,
+              0.5447789029381875
+            ],
+            [
+              0.5442004339038647,
+              -0.20030260105049702,
+              0.613310315608919
+            ],
+            [
+              0.4916684894813298,
+              0.0656310850414317,
+              0.6660650740311953
+            ],
+            [
+              0.3989806659594771,
+              -0.2188715593920932,
+              0.7110104010452398
+            ],
+            [
+              0.29621812407611114,
+              -0.15820564722066485,
+              0.279343456434298
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.232,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.002403871392838743,
+        "final_distance": 0.17013684856330372,
+        "min_distance_mean": 0.005505476106021043,
+        "position_rmse": 0.15850732921100164,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520005,
+        "steps": 250,
+        "episode_return": -1388.881306373039,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5654158144918215,
+            0.003739952723327475,
+            0.23998452353109426
+          ],
+          "obstacles": [
+            [
+              0.29437672761046635,
+              0.17770682971731264,
+              0.3838824789363822
+            ],
+            [
+              0.4690936473943004,
+              0.15825345333074683,
+              0.34982387364441947
+            ],
+            [
+              0.6462833834988607,
+              -0.08488854551542943,
+              0.6041183794229266
+            ],
+            [
+              0.3253705673829676,
+              -0.06646372831259686,
+              0.2502348039143212
+            ],
+            [
+              0.620681018290631,
+              -0.19260733753412956,
+              0.3818715856923889
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.46,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.10644386979159694,
+        "final_distance": 0.25528929910846954,
+        "min_distance_mean": 0.011073105733772725,
+        "position_rmse": 0.20141106711472234,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520006,
+        "steps": 250,
+        "episode_return": -2105.8417656592837,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.47551531507869105,
+            -0.1398938783646,
+            0.2586377093119478
+          ],
+          "obstacles": [
+            [
+              0.5856509076799812,
+              0.0354547292337134,
+              0.6641694155931859
+            ],
+            [
+              0.4907433881906923,
+              0.1231051506336927,
+              0.5969784504505521
+            ],
+            [
+              0.43116983405608067,
+              0.10825866067045598,
+              0.27596693826369256
+            ],
+            [
+              0.5619094533134498,
+              0.12364301879529943,
+              0.28090319957936816
+            ],
+            [
+              0.24141821169025351,
+              -0.26631625447147683,
+              0.25328238358416555
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.552,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.18138293305177577,
+        "final_distance": 0.36422300116243905,
+        "min_distance_mean": 0.011724444566479331,
+        "position_rmse": 0.42115613709823063,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520007,
+        "steps": 250,
+        "episode_return": -440.7744358468346,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.46427502232057405,
+            -0.15700403576132044,
+            0.20887519841668772
+          ],
+          "obstacles": [
+            [
+              0.5467289585072959,
+              0.06565328760805805,
+              0.3381287564992772
+            ],
+            [
+              0.45008331022987286,
+              0.13005503871452218,
+              0.6999623994295538
+            ],
+            [
+              0.27280460709767984,
+              -0.1451668211301403,
+              0.2868397146267122
+            ],
+            [
+              0.5093558164074034,
+              -0.0512559614030339,
+              0.5106568599201695
+            ],
+            [
+              0.26046533044026454,
+              -0.3338549047770752,
+              0.21895387211366008
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.936,
+        "accuracy": 0.02,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.044387068408945234,
+        "final_distance": 0.11197430958344827,
+        "min_distance_mean": 0.045503087380135865,
+        "position_rmse": 0.15939384759851638,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520008,
+        "steps": 250,
+        "episode_return": -121.33996370516691,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6134221363240712,
+            -0.16251426164113006,
+            0.6101099433353278
+          ],
+          "obstacles": [
+            [
+              0.5616398769379766,
+              -0.12440860112027319,
+              0.38402713247378795
+            ],
+            [
+              0.5423207521860545,
+              0.13904715996061784,
+              0.2977582253617862
+            ],
+            [
+              0.513114397258148,
+              0.03228692433418612,
+              0.4795028988482246
+            ],
+            [
+              0.6243769820050679,
+              0.045819759569726115,
+              0.28026442030997056
+            ],
+            [
+              0.2553336265505785,
+              -0.36400636506783957,
+              0.2948625693569566
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.050578766434030864,
+        "final_distance": 0.07186480667646063,
+        "min_distance_mean": 0.15795944622493285,
+        "position_rmse": 0.1385316124047736,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520009,
+        "steps": 250,
+        "episode_return": -395.5376543395358,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4232274617201577,
+            0.16507516630933403,
+            0.7412212522520426
+          ],
+          "obstacles": [
+            [
+              0.6342670353720183,
+              0.263707868275719,
+              0.443059660531297
+            ],
+            [
+              0.5076965171689999,
+              0.03130495614720494,
+              0.595130533559666
+            ],
+            [
+              0.5503229128731403,
+              0.1937407690310015,
+              0.5648450227707098
+            ],
+            [
+              0.26616096080258594,
+              -0.09952016881306469,
+              0.3248421995252553
+            ],
+            [
+              0.22126566713468432,
+              0.3718728758291655,
+              0.6735367032510495
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.14301244437763577,
+        "final_distance": 0.21441724796890518,
+        "min_distance_mean": 0.09690924957162131,
+        "position_rmse": 0.2323276376440456,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520010,
+        "steps": 250,
+        "episode_return": -353.4187172135299,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.45129489860976413,
+            -0.28591304073261764,
+            0.34935810015888014
+          ],
+          "obstacles": [
+            [
+              0.49442702784702086,
+              0.19716578486546876,
+              0.38345889579765824
+            ],
+            [
+              0.3169094445523908,
+              -0.2642456517776861,
+              0.6163060589236825
+            ],
+            [
+              0.6288726607438635,
+              -0.08823332684102797,
+              0.26793430582576505
+            ],
+            [
+              0.552125939381812,
+              -0.3066018921131994,
+              0.48515348641598355
+            ],
+            [
+              0.6236942138076937,
+              -0.3762524987725565,
+              0.35665069135508176
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.08769398758330531,
+        "final_distance": 0.1407856375236597,
+        "min_distance_mean": 0.04801515478066645,
+        "position_rmse": 0.17029041515622922,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520011,
+        "steps": 250,
+        "episode_return": -1585.68506558492,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.43529219603785607,
+            -0.08140531928495869,
+            0.22025146954660302
+          ],
+          "obstacles": [
+            [
+              0.23383354291638447,
+              -0.013103034428448401,
+              0.34034547105979385
+            ],
+            [
+              0.34505025541369416,
+              -0.2559965115090353,
+              0.41019391454875714
+            ],
+            [
+              0.40952916323681604,
+              0.05473532341193149,
+              0.3354998630579712
+            ],
+            [
+              0.5972240638255525,
+              -0.23762786045291895,
+              0.5973419866798538
+            ],
+            [
+              0.5291430849993379,
+              -0.05482403033852287,
+              0.4381662789038836
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.352,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.0576532185627441,
+        "final_distance": 0.22809145608408318,
+        "min_distance_mean": 0.006696445854531669,
+        "position_rmse": 0.1661316834847268,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520012,
+        "steps": 250,
+        "episode_return": -1784.792152230912,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.49974319005196544,
+            -0.13433091472314387,
+            0.18455499933443142
+          ],
+          "obstacles": [
+            [
+              0.648214850278646,
+              0.09827485174337786,
+              0.639541874474013
+            ],
+            [
+              0.45814440547691215,
+              -0.0423921354720464,
+              0.3720190347506638
+            ],
+            [
+              0.35882398677525407,
+              -0.3157951259555549,
+              0.5363614370581009
+            ],
+            [
+              0.3195984421895064,
+              -0.21890224670131248,
+              0.2904731705892819
+            ],
+            [
+              0.42439609134322553,
+              -0.21201976905733763,
+              0.5375384141438291
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.284,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.22897897464962982,
+        "final_distance": 0.24135302931653912,
+        "min_distance_mean": 0.01734935483624496,
+        "position_rmse": 0.2916456319876428,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520013,
+        "steps": 250,
+        "episode_return": -371.7504708567781,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5254127635116738,
+            0.20878743229325128,
+            0.43287745754059853
+          ],
+          "obstacles": [
+            [
+              0.5317470245213851,
+              0.3540433301446031,
+              0.5494810845490722
+            ],
+            [
+              0.5091621236564294,
+              0.2117828472002606,
+              0.6250173508345716
+            ],
+            [
+              0.4624356733188382,
+              0.03292447577138277,
+              0.3254711466084632
+            ],
+            [
+              0.4201866830232773,
+              -0.15338961189370057,
+              0.28688343458374793
+            ],
+            [
+              0.5394876816426277,
+              0.0026432453433911096,
+              0.6199725447008676
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.16054799935624176,
+        "final_distance": 0.2005726077961035,
+        "min_distance_mean": 0.09791534581643363,
+        "position_rmse": 0.21469382594805528,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520014,
+        "steps": 250,
+        "episode_return": -149.52297365747293,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.50200638071391,
+            0.2247134223906876,
+            0.7024087344307834
+          ],
+          "obstacles": [
+            [
+              0.4190242783263153,
+              -0.011734309348892663,
+              0.29007698709940766
+            ],
+            [
+              0.5380005692136482,
+              -0.19281690773570348,
+              0.5036646337758263
+            ],
+            [
+              0.4575361210995862,
+              -0.1191776608858499,
+              0.6845644223347653
+            ],
+            [
+              0.24577809071658108,
+              -0.0642531815706972,
+              0.36967181313683645
+            ],
+            [
+              0.5900369042679375,
+              0.007375537862339965,
+              0.3305471318750616
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.028,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.015560644846534783,
+        "final_distance": 0.1461657722080599,
+        "min_distance_mean": 0.15414521737439293,
+        "position_rmse": 0.15616603318964253,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520015,
+        "steps": 250,
+        "episode_return": -2031.6698382758036,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.491206375922007,
+            -0.20774752492195675,
+            0.23016018586456471
+          ],
+          "obstacles": [
+            [
+              0.32123107807664,
+              0.13355365237315264,
+              0.2861737893473723
+            ],
+            [
+              0.5413272460550906,
+              0.00010981644333102336,
+              0.36966351319255397
+            ],
+            [
+              0.4317667808604543,
+              -0.004216510770508219,
+              0.2295286365849322
+            ],
+            [
+              0.28375218568827376,
+              -0.3303621005338781,
+              0.2833752651419066
+            ],
+            [
+              0.43889851882377046,
+              0.04424199985268423,
+              0.4507473326975686
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.136,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.09301596490489206,
+        "final_distance": 0.10439968914801302,
+        "min_distance_mean": 0.0023973051740878186,
+        "position_rmse": 0.18259021693553493,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520016,
+        "steps": 250,
+        "episode_return": -930.4370979052732,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2177822240463026,
+            0.2283089379089827,
+            0.18683452084209168
+          ],
+          "obstacles": [
+            [
+              0.4475738451037654,
+              0.19258136032976,
+              0.42567900505556494
+            ],
+            [
+              0.25488345795869183,
+              -0.21362556709405833,
+              0.4158684970544121
+            ],
+            [
+              0.4738532480357025,
+              0.15623193872041616,
+              0.6735911743709326
+            ],
+            [
+              0.37258836373156234,
+              0.27443029683275233,
+              0.5866850819735702
+            ],
+            [
+              0.32186355909338976,
+              0.3086572712764628,
+              0.2844467508348024
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.20289219925137933,
+        "final_distance": 0.31323310266465104,
+        "min_distance_mean": 0.15753493812607441,
+        "position_rmse": 0.38277244515413283,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520017,
+        "steps": 250,
+        "episode_return": -566.7306076718278,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4099147745583604,
+            -0.2973721690178659,
+            0.36052128301451264
+          ],
+          "obstacles": [
+            [
+              0.2942098358866548,
+              -0.09683136890502331,
+              0.31492363720913386
+            ],
+            [
+              0.5084115366314662,
+              0.12595524747198006,
+              0.36318681721546536
+            ],
+            [
+              0.4316959070610219,
+              0.17726721706992543,
+              0.6121577353340188
+            ],
+            [
+              0.587248606734767,
+              0.03451285655634523,
+              0.36345675494642404
+            ],
+            [
+              0.45091385159512365,
+              -0.35759606875786604,
+              0.6629929819199634
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.94,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.14363662304992703,
+        "final_distance": 0.2151747283595035,
+        "min_distance_mean": 0.08554804350790766,
+        "position_rmse": 0.25286959033020373,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520018,
+        "steps": 250,
+        "episode_return": -28.773289497201098,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.28798630167140604,
+            -0.3493538710222329,
+            0.4995172549088002
+          ],
+          "obstacles": [
+            [
+              0.3076824818167453,
+              -0.3391821133208766,
+              0.2959839458120793
+            ],
+            [
+              0.24354133254098223,
+              0.017629474625105834,
+              0.33716658325664506
+            ],
+            [
+              0.4641760086256853,
+              0.13202652015551564,
+              0.503060596916952
+            ],
+            [
+              0.2657685910366682,
+              -0.20814513692596978,
+              0.2977092791101843
+            ],
+            [
+              0.5220042824579936,
+              0.0198704139189676,
+              0.6250551863379425
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.136,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.033008000121192274,
+        "final_distance": 0.06435255688666375,
+        "min_distance_mean": 0.15908526202140677,
+        "position_rmse": 0.11115067667524461,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 520019,
+        "steps": 250,
+        "episode_return": -669.1709907955396,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6181289736735858,
+            0.10429613366985072,
+            0.28936189418765507
+          ],
+          "obstacles": [
+            [
+              0.37410232764413376,
+              -0.21078486217423695,
+              0.27616282586649027
+            ],
+            [
+              0.6543256610069381,
+              0.28613746793319517,
+              0.6605290952063884
+            ],
+            [
+              0.5299411399616722,
+              0.23954823835491848,
+              0.40490978254197474
+            ],
+            [
+              0.5766230073297699,
+              0.07165203950412444,
+              0.5232435040374006
+            ],
+            [
+              0.30018334101286664,
+              0.282111996151848,
+              0.6306357520218449
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.18859035804081278,
+        "final_distance": 0.20200131419096132,
+        "min_distance_mean": 0.08520040549787151,
+        "position_rmse": 0.2946549980276103,
+        "terminated": false,
+        "truncated": true
+      }
+    ],
+    "macro_success": 0.5599999999999999,
+    "denominators": {
+      "reach_rate": "episodes ever within 0.10m / episodes",
+      "no_collision_rate": "episodes without any native robot-obstacle contact / episodes",
+      "success_rate": "reach AND no_collision / episodes",
+      "mean_safe_rate": "per-episode noncollision control steps / control steps, then episode mean",
+      "mean_accuracy": "per-episode steps within 0.05m AND no contact / control steps, then episode mean"
+    },
+    "actual_timesteps": 600000,
+    "checkpoint": "sac_panda.zip",
+    "split": "held_out_final_budget"
+  },
+  "validation_final": {
+    "implementation": "guide_reconstruction_v1",
+    "regime": "far_curriculum_1.0",
+    "blocked_only": false,
+    "force_unblocked_normal": true,
+    "evaluation_config": "/home/sustech/panda_sac_project/configs/panda_v14_aligned.yaml",
+    "evaluation_config_sha256": "332835afa881102b3b6b73cfbcda89790fc3b245ec3154d94cf71bf3aa647813",
+    "groups": [
+      {
+        "num_obstacles": 1,
+        "episodes": 4,
+        "success_rate": 0.75,
+        "reach_rate": 0.75,
+        "no_collision_rate": 1.0,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 1.0,
+        "mean_accuracy": 0.033,
+        "final_distance_mean": 0.10109997200930036,
+        "min_distance_mean": 0.26285518308770633,
+        "position_rmse_mean": 0.12054011928703409,
+        "return_mean": -73.0141094594361
+      },
+      {
+        "num_obstacles": 2,
+        "episodes": 4,
+        "success_rate": 0.75,
+        "reach_rate": 1.0,
+        "no_collision_rate": 0.75,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.878,
+        "mean_accuracy": 0.087,
+        "final_distance_mean": 0.08141409465440665,
+        "min_distance_mean": 0.09081945100730393,
+        "position_rmse_mean": 0.10866352371162431,
+        "return_mean": -299.892412042789
+      },
+      {
+        "num_obstacles": 3,
+        "episodes": 4,
+        "success_rate": 0.25,
+        "reach_rate": 0.75,
+        "no_collision_rate": 0.25,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.846,
+        "mean_accuracy": 0.051,
+        "final_distance_mean": 0.1490910153296765,
+        "min_distance_mean": 0.04387558631072164,
+        "position_rmse_mean": 0.1410638432378688,
+        "return_mean": -503.985206439808
+      },
+      {
+        "num_obstacles": 4,
+        "episodes": 4,
+        "success_rate": 0.0,
+        "reach_rate": 0.0,
+        "no_collision_rate": 0.0,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.44999999999999996,
+        "mean_accuracy": 0.0,
+        "final_distance_mean": 0.20277485219892202,
+        "min_distance_mean": 0.015505822231962021,
+        "position_rmse_mean": 0.2055462998495626,
+        "return_mean": -1258.5619144088128
+      },
+      {
+        "num_obstacles": 5,
+        "episodes": 4,
+        "success_rate": 0.0,
+        "reach_rate": 0.0,
+        "no_collision_rate": 0.25,
+        "blocked_episodes": 0,
+        "blocked_success_rate": null,
+        "blocked_waypoint_reach_rate": null,
+        "mean_safe_rate": 0.773,
+        "mean_accuracy": 0.0,
+        "final_distance_mean": 0.28741084414644863,
+        "min_distance_mean": 0.02896219812565584,
+        "position_rmse_mean": 0.3127741106033805,
+        "return_mean": -1229.1704430766256
+      }
+    ],
+    "episodes": [
+      {
+        "num_obstacles": 1,
+        "seed": 110000,
+        "steps": 250,
+        "episode_return": -42.688313879481925,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5150912098416396,
+            -0.04368941180051653,
+            0.19391194223197922
+          ],
+          "obstacles": [
+            [
+              0.28699308447221933,
+              -0.12104677540103764,
+              0.33984578655188097
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.072,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.03405782179981443,
+        "final_distance": 0.04698216954375361,
+        "min_distance_mean": 0.13965100627842833,
+        "position_rmse": 0.10618542987471068,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 110001,
+        "steps": 250,
+        "episode_return": -54.97609391397402,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3218595031258842,
+            -0.28154777638739314,
+            0.30035350237619024
+          ],
+          "obstacles": [
+            [
+              0.5347995135821216,
+              -0.3349496446126692,
+              0.2302167319223238
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.06,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.016059059348249888,
+        "final_distance": 0.07209944113794965,
+        "min_distance_mean": 0.2263977699309986,
+        "position_rmse": 0.11778554258345336,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 110002,
+        "steps": 250,
+        "episode_return": -123.64467384622384,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.2215637375468955,
+            -0.3237783243311674,
+            0.6647696840388577
+          ],
+          "obstacles": [
+            [
+              0.4397306206342573,
+              -0.09575504408851493,
+              0.28897164948813214
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.10213668530363913,
+        "final_distance": 0.16226541816633822,
+        "min_distance_mean": 0.3026058933223752,
+        "position_rmse": 0.14441180604469597,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 1,
+        "seed": 110003,
+        "steps": 250,
+        "episode_return": -70.7473561980646,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.35592541025325164,
+            0.15322179600364172,
+            0.7549846881230291
+          ],
+          "obstacles": [
+            [
+              0.5078737660323551,
+              -0.009835954372571426,
+              0.2864623846286784
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06688286255712793,
+        "final_distance": 0.12305285918916,
+        "min_distance_mean": 0.3827660628190232,
+        "position_rmse": 0.11377769864527633,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 210000,
+        "steps": 250,
+        "episode_return": -1004.4886773463259,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.39515007169632244,
+            0.1833805282513158,
+            0.23591989097952526
+          ],
+          "obstacles": [
+            [
+              0.31867191300768294,
+              0.24648027106826245,
+              0.43529759104959503
+            ],
+            [
+              0.37851891002308297,
+              0.36247863824727666,
+              0.4223189698434864
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.512,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.06958438304065145,
+        "final_distance": 0.10851505037173245,
+        "min_distance_mean": 0.011461759537993672,
+        "position_rmse": 0.11801197617036313,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 210001,
+        "steps": 250,
+        "episode_return": -164.50645971770382,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.24223368122463462,
+            0.22960552733624745,
+            0.28995369492586986
+          ],
+          "obstacles": [
+            [
+              0.29364149089540215,
+              0.3349911920616856,
+              0.4310062998861792
+            ],
+            [
+              0.5019632050586763,
+              -0.05712149999790225,
+              0.6753478749984533
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.07064613806352613,
+        "final_distance": 0.0732247690922127,
+        "min_distance_mean": 0.0942973956341383,
+        "position_rmse": 0.13928555687909724,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 210002,
+        "steps": 250,
+        "episode_return": -0.405303191489786,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5043245877698818,
+            -0.06381331295427257,
+            0.2557706887473465
+          ],
+          "obstacles": [
+            [
+              0.29413383193240805,
+              -0.27544706804580477,
+              0.5214119067736042
+            ],
+            [
+              0.5134677782843098,
+              0.14238414046520154,
+              0.2295846520010391
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.288,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.006376903832234497,
+        "final_distance": 0.0655639390220093,
+        "min_distance_mean": 0.0753902342743056,
+        "position_rmse": 0.08015088797863017,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 2,
+        "seed": 210003,
+        "steps": 250,
+        "episode_return": -30.169207915636523,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.6027563621042056,
+            -0.09920913619539486,
+            0.4440248332891302
+          ],
+          "obstacles": [
+            [
+              0.3148690135565081,
+              0.034432762215046375,
+              0.35741821519907824
+            ],
+            [
+              0.27857520197795455,
+              -0.058144831860074186,
+              0.2792065593729486
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.06,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.04663007077820561,
+        "final_distance": 0.07835262013167212,
+        "min_distance_mean": 0.18212841458277818,
+        "position_rmse": 0.09720567381840671,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 310000,
+        "steps": 250,
+        "episode_return": -438.89530732716844,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.33514348598298116,
+            0.29980854442991306,
+            0.5251090717323644
+          ],
+          "obstacles": [
+            [
+              0.4906370535813551,
+              -0.15595133871532463,
+              0.5058740117834101
+            ],
+            [
+              0.42772593448603463,
+              0.3452691734397493,
+              0.6556260054883967
+            ],
+            [
+              0.4634858616696482,
+              0.11032586379904549,
+              0.5385399177356808
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.864,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05604114183067705,
+        "final_distance": 0.10163319302572435,
+        "min_distance_mean": 0.0424007062492835,
+        "position_rmse": 0.11671793967313038,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 310001,
+        "steps": 250,
+        "episode_return": -406.90875680258915,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5494004039846834,
+            0.19111556180727848,
+            0.5325069217515588
+          ],
+          "obstacles": [
+            [
+              0.29076119365912134,
+              0.2728259814600529,
+              0.726124192393989
+            ],
+            [
+              0.5060165321791427,
+              0.3017532051052957,
+              0.2830445538458866
+            ],
+            [
+              0.4903245350224502,
+              0.14187796962421875,
+              0.3729493404080819
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.904,
+        "accuracy": 0.204,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.016102582734534476,
+        "final_distance": 0.17760718257004643,
+        "min_distance_mean": 0.02101527546834986,
+        "position_rmse": 0.10933194799087156,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 310002,
+        "steps": 250,
+        "episode_return": -158.4735307152413,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.3733302985159894,
+            0.3002904548832699,
+            0.6922656532633679
+          ],
+          "obstacles": [
+            [
+              0.22723782330224715,
+              -0.12499612535528647,
+              0.36474841351933895
+            ],
+            [
+              0.2916991132641237,
+              0.23196316067833508,
+              0.3749328797975814
+            ],
+            [
+              0.44732443740280947,
+              0.19735780020316665,
+              0.591568459595419
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": true,
+        "no_collision": true,
+        "success": true,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.05812144540462283,
+        "final_distance": 0.09719817488755189,
+        "min_distance_mean": 0.07408724031916587,
+        "position_rmse": 0.12147266331327142,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 3,
+        "seed": 310003,
+        "steps": 250,
+        "episode_return": -1011.6632309142332,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5686697874855627,
+            0.12085842781400417,
+            0.3065172391715066
+          ],
+          "obstacles": [
+            [
+              0.38306467547089323,
+              -0.10306665653309846,
+              0.226543434539828
+            ],
+            [
+              0.5542224524099457,
+              0.1752351506975028,
+              0.6184754788505231
+            ],
+            [
+              0.4862700243619049,
+              -0.21602736987477472,
+              0.375941142972182
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.616,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.13326359074385064,
+        "final_distance": 0.21992551083538342,
+        "min_distance_mean": 0.03799912320608735,
+        "position_rmse": 0.21673282197420182,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 410000,
+        "steps": 250,
+        "episode_return": -742.9437455849951,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5154446702159714,
+            -0.015386973199109557,
+            0.2457426780139779
+          ],
+          "obstacles": [
+            [
+              0.5344993389647269,
+              -0.19739690916137492,
+              0.22891918471146114
+            ],
+            [
+              0.23675792287166747,
+              0.1509758687241184,
+              0.24942303982387953
+            ],
+            [
+              0.3228249735215547,
+              -0.19454548452360465,
+              0.33141866342056514
+            ],
+            [
+              0.4930171618079132,
+              -0.05196603656423682,
+              0.63528337834918
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.832,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.11329408346058416,
+        "final_distance": 0.2506503217284719,
+        "min_distance_mean": 0.03384404998878603,
+        "position_rmse": 0.2248363744999809,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 410001,
+        "steps": 250,
+        "episode_return": -1719.3313113236902,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5795077393288851,
+            0.00853420479909036,
+            0.6375053003476358
+          ],
+          "obstacles": [
+            [
+              0.4770942086361296,
+              -0.16966205493342845,
+              0.6519109728710859
+            ],
+            [
+              0.4099683654354557,
+              -0.10303066253436162,
+              0.27845363222787606
+            ],
+            [
+              0.6438928703798388,
+              -0.18561688320122638,
+              0.38626481674979896
+            ],
+            [
+              0.3276287105761112,
+              0.15908380070587377,
+              0.3001045491832829
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.132,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.12195310517185076,
+        "final_distance": 0.2779381049783367,
+        "min_distance_mean": 0.0027846376765469994,
+        "position_rmse": 0.22218072658701601,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 410002,
+        "steps": 250,
+        "episode_return": -1217.6048971930431,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.4641986583017713,
+            -0.351791500175962,
+            0.5802263996605331
+          ],
+          "obstacles": [
+            [
+              0.5514842602800294,
+              -0.08728051330043107,
+              0.6853226929066356
+            ],
+            [
+              0.5084223883610036,
+              -0.1449246233342028,
+              0.46821834258177836
+            ],
+            [
+              0.40644455313146166,
+              0.10935982806757066,
+              0.2941149162973337
+            ],
+            [
+              0.51598276964236,
+              0.20246829563802327,
+              0.4795362705956824
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.476,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.14034021019943052,
+        "final_distance": 0.14034021019943052,
+        "min_distance_mean": 0.01684622950868446,
+        "position_rmse": 0.17661329268890022,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 4,
+        "seed": 410003,
+        "steps": 250,
+        "episode_return": -1354.367703533523,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.42036872387285806,
+            0.37077801209999167,
+            0.5074891554596226
+          ],
+          "obstacles": [
+            [
+              0.3811386578364019,
+              -0.2145700416405078,
+              0.5891683212590494
+            ],
+            [
+              0.26835971510092393,
+              0.12590614039863082,
+              0.27340729872610675
+            ],
+            [
+              0.43716765096071847,
+              0.18125845088414042,
+              0.6206516434358856
+            ],
+            [
+              0.36121868472220425,
+              0.38040654999325063,
+              0.6680096616957358
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.36,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.13093558443722939,
+        "final_distance": 0.1421707718894489,
+        "min_distance_mean": 0.008548371753830596,
+        "position_rmse": 0.1985548056223533,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 510000,
+        "steps": 250,
+        "episode_return": -1793.7069286678413,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5542364231651605,
+            -0.09613366239310521,
+            0.33941965987894346
+          ],
+          "obstacles": [
+            [
+              0.5269015338643864,
+              0.14257011493792543,
+              0.2838562814992962
+            ],
+            [
+              0.6178783323167719,
+              -0.038849130653340336,
+              0.5612324919998375
+            ],
+            [
+              0.5672935712496106,
+              -0.30886567867136766,
+              0.37111368813876233
+            ],
+            [
+              0.66700379526941,
+              0.2032758662387602,
+              0.670481068800769
+            ],
+            [
+              0.6146160030362958,
+              -0.2958451246747153,
+              0.6571950143036798
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.764,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.1848934890785288,
+        "final_distance": 0.2533029564479817,
+        "min_distance_mean": 0.03593887135436489,
+        "position_rmse": 0.45265221412410817,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 510001,
+        "steps": 250,
+        "episode_return": -966.4077880093006,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5352529978378731,
+            -0.15906782372188705,
+            0.22025294742479024
+          ],
+          "obstacles": [
+            [
+              0.5805552638296864,
+              -0.22148717358760303,
+              0.4353699218168273
+            ],
+            [
+              0.4986199578379513,
+              0.038380107403772845,
+              0.6580958335808486
+            ],
+            [
+              0.2811231621999072,
+              -0.3449706141511613,
+              0.5041771827371905
+            ],
+            [
+              0.39372069236048535,
+              -0.2552676482423685,
+              0.46695591725721897
+            ],
+            [
+              0.4465105885906059,
+              0.10979728382254139,
+              0.374852764795783
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.756,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.13951607356923146,
+        "final_distance": 0.26144228025133964,
+        "min_distance_mean": 0.01921735323636054,
+        "position_rmse": 0.22575919088363502,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 510002,
+        "steps": 250,
+        "episode_return": -1356.3834703745283,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5624540798672295,
+            0.1931483868392672,
+            0.3148025908482791
+          ],
+          "obstacles": [
+            [
+              0.5792428369496714,
+              0.07518532434332939,
+              0.5900411995160176
+            ],
+            [
+              0.47709511047136055,
+              0.15774184716845183,
+              0.6047737949293961
+            ],
+            [
+              0.3864923340408971,
+              0.3759647876145057,
+              0.6069650729461227
+            ],
+            [
+              0.5965384174410331,
+              0.35289954981634564,
+              0.6302960726863513
+            ],
+            [
+              0.3458583867254932,
+              0.26603401814998184,
+              0.36373251788561534
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": false,
+        "success": false,
+        "safe_rate": 0.572,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.22861391096340922,
+        "final_distance": 0.3278667708852009,
+        "min_distance_mean": 0.02691681319291091,
+        "position_rmse": 0.2951984087786388,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "num_obstacles": 5,
+        "seed": 510003,
+        "steps": 250,
+        "episode_return": -800.1835852548317,
+        "initial": {
+          "tcp": [
+            0.306890567814702,
+            3.75769529749712e-34,
+            0.48688205163303044
+          ],
+          "goal": [
+            0.5318903956289117,
+            -0.06442877512634046,
+            0.2069498118574159
+          ],
+          "obstacles": [
+            [
+              0.30316825489284155,
+              -0.18645381550386358,
+              0.3463673753180152
+            ],
+            [
+              0.46385624432692296,
+              -0.25979974493697355,
+              0.6793751516374245
+            ],
+            [
+              0.6159161444855747,
+              0.15965828483355748,
+              0.6541867480061161
+            ],
+            [
+              0.4845798869162341,
+              0.0068917195858178015,
+              0.43570430173121966
+            ],
+            [
+              0.6019735662017752,
+              0.10902338288196756,
+              0.47881404873097455
+            ]
+          ],
+          "waypoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "blocked": false
+        },
+        "reach": false,
+        "no_collision": true,
+        "success": false,
+        "safe_rate": 1.0,
+        "accuracy": 0.0,
+        "waypoint_reached": false,
+        "min_goal_distance": 0.2358548059620941,
+        "final_distance": 0.30703136900127237,
+        "min_distance_mean": 0.03377575471898703,
+        "position_rmse": 0.27748662862713996,
+        "terminated": false,
+        "truncated": true
+      }
+    ],
+    "macro_success": 0.35,
+    "denominators": {
+      "reach_rate": "episodes ever within 0.10m / episodes",
+      "no_collision_rate": "episodes without any native robot-obstacle contact / episodes",
+      "success_rate": "reach AND no_collision / episodes",
+      "mean_safe_rate": "per-episode noncollision control steps / control steps, then episode mean",
+      "mean_accuracy": "per-episode steps within 0.05m AND no contact / control steps, then episode mean"
+    },
+    "actual_timesteps": 600000,
+    "checkpoint": "sac_step_600000.zip",
+    "training_seconds": 3195.8639290049905
+  },
+  "best_fixed_eval_success": 0.55,
+  "output_dir": "/home/sustech/panda_sac_project/runs/baseline_20261125_1700/b0_no_waypoint_600k/sac_seed0",
+  "note": "Functional runs are not performance samples; completed training budget is not task acceptance"
+}

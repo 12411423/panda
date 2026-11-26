@@ -1,0 +1,87 @@
+implementation: guide_reconstruction_v1
+description: Rebuilt from the guide; not the original Windows v13 configuration.
+physics:
+  timestep: 0.002
+  n_substeps: 10
+  arm_kp: 4500.0
+  arm_kd: 450.0
+control:
+  action_scale: 0.08
+  ik_damping: 0.08
+  tcp_offset: [0.0, 0.0, 0.1034]  # assumption: hand-local fingertip/grasp reference
+  joint_limit_margin: 0.001      # engineering guard, radians
+  gripper_ctrl: 255.0           # assumption: open gripper, no grasp object in guide
+task:
+  scenario: dynamic_goal_dynamic_obstacles
+  max_episode_steps: 250
+  max_obstacles: 5
+  success_tolerance: 0.10
+  accuracy_tolerance: 0.05
+  workspace_low: [0.15, -0.45, 0.15]
+  workspace_high: [0.75, 0.45, 0.80]
+  obstacle_radius: 0.04
+  goal_motion_amplitude: 0.015
+  goal_motion_frequency: 0.15
+  obstacle_motion_amplitude: 0.025
+  obstacle_motion_frequency: 0.20
+  waypoint_tolerance: 0.07
+  table_center: [0.40, 0.0, -0.03]
+  table_half_size: [0.55, 0.60, 0.03]
+curriculum:
+  near_target_radius: [0.10, 0.20]
+  far_target_radius: [0.30, 0.40]
+  blocked_start: 0.40
+  blocked_probability_final: 0.30
+  wall_spacing: 0.10
+  waypoint_clearance: 0.12
+reward:
+  goal_distance: 500.0
+  obstacle_proximity: 12.0
+  obstacle_exponent: 26
+  progress: 6.0
+  near_bonus: 5.0
+  near_radius: 0.20
+  precision_bonus: 15.0
+  precision_tolerance: 0.05
+  safety_penalty: 70.0
+  safety_distance: 0.07
+  collision_penalty: 45.0
+  action_smoothness: 1.0
+  giveup_penalty: 40.0
+  scale: 0.10
+  waypoint_progress: 0.0  # formula/coefficient absent from guide; explicitly disabled
+training:
+  steps: 600000
+  seeds: [0, 1, 2]
+  device: cuda
+  cpu_threads: 1
+  learning_rate: 0.0003
+  gamma: 0.99
+  net_arch: [256, 256]
+evaluation:
+  every_steps: 25000
+  validation_episodes_per_k: 4
+  episodes_per_k: 20
+  seed_start: 10000
+  test_seed_start: 20000
+  curriculum_progress: 1.0
+algorithms:
+  sac:
+    batch_size: 256
+    buffer_size: 300000
+    learning_starts: 5000
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    target_entropy_scale: 0.20
+  ppo:
+    n_steps: 1000  # divides 600000 and 25000, preventing budget overshoot
+    batch_size: 250
+    n_epochs: 10
+    gae_lambda: 0.95
+    clip_range: 0.20
+    ent_coef: 0.0
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+

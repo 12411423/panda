@@ -1,0 +1,15 @@
+# Foundation verification only. These are test inputs, not RL task settings.
+model: assets/franka_emika_panda/scene.xml
+duration_seconds: 8.0
+control_substeps: 10
+video_fps: 30
+width: 640
+height: 480
+checks:
+  max_abs_velocity: 5.0
+  max_joint_limit_violation: 0.005
+  max_contact_penetration: 0.003
+  max_physics_step_position_change: 0.02
+  min_arm_motion_range: 0.15
+  min_finger_motion_range: 0.015
+

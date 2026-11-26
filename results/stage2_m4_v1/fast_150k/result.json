@@ -1,0 +1,91 @@
+{
+  "status": "completed",
+  "mode": "formal",
+  "algorithm": "sac",
+  "seed": 0,
+  "device": "cuda",
+  "actual_timesteps": 150000,
+  "learning_updates": 145000,
+  "curriculum_history": [],
+  "layout_exposure": {
+    "normal": {
+      "episodes": 600,
+      "steps": 150000
+    },
+    "wall": {
+      "episodes": 0,
+      "steps": 0
+    },
+    "u_shape": {
+      "episodes": 0,
+      "steps": 0
+    },
+    "narrow_passage": {
+      "episodes": 0,
+      "steps": 0
+    }
+  },
+  "validation_history": [
+    {
+      "step": 25000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.42222222222222217,
+      "normal_success": 0.5,
+      "blocked_success": 0.3888888888888889,
+      "no_collision_rate": 0.5416666666666666
+    },
+    {
+      "step": 50000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.39444444444444443,
+      "normal_success": 0.6666666666666666,
+      "blocked_success": 0.2777777777777778,
+      "no_collision_rate": 0.4166666666666667
+    },
+    {
+      "step": 75000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.3833333333333333,
+      "normal_success": 0.5,
+      "blocked_success": 0.3333333333333333,
+      "no_collision_rate": 0.5
+    },
+    {
+      "step": 100000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.4833333333333333,
+      "normal_success": 0.8333333333333334,
+      "blocked_success": 0.3333333333333333,
+      "no_collision_rate": 0.5833333333333334
+    },
+    {
+      "step": 125000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.39444444444444443,
+      "normal_success": 0.6666666666666666,
+      "blocked_success": 0.2777777777777778,
+      "no_collision_rate": 0.4583333333333333
+    },
+    {
+      "step": 150000,
+      "stage": 0,
+      "next_stage": 0,
+      "decision": "hold",
+      "selection_score": 0.3055555555555555,
+      "normal_success": 0.5,
+      "blocked_success": 0.2222222222222222,
+      "no_collision_rate": 0.5416666666666666
+    }
+  ],
+  "output_dir": "/home/sustech/panda_sac_project/runs/student1/stage2_20261125_2300/fast_150k/sac_seed0"
+}

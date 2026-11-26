@@ -1,0 +1,109 @@
+implementation: guide_reconstruction_v1
+description: Guide-aligned v14 baseline with franka_ready pose, v4 goal-obstacle clearance, workspace-scattered normal obstacles, per-step collision-free precision bonus, SB3 auto target_entropy, and unblocked normal evaluation.
+physics:
+  timestep: 0.002
+  n_substeps: 10
+  arm_kp: 4500.0
+  arm_kd: 450.0
+  preserve_wrist_gains: true
+control:
+  action_scale: 0.08
+  ik_damping: 0.08
+  tcp_offset: [0.0, 0.0, 0.1034]
+  joint_limit_margin: 0.001
+  gripper_ctrl: 255.0
+  reset_qpos: [0.0, -0.78539816, 0.0, -2.35619449, 0.0, 1.57079633, 0.78539816, 0.04, 0.04]
+task:
+  scenario: dynamic_goal_dynamic_obstacles
+  max_episode_steps: 250
+  max_obstacles: 5
+  success_tolerance: 0.10
+  accuracy_tolerance: 0.05
+  workspace_low: [0.15, -0.45, 0.15]
+  workspace_high: [0.75, 0.45, 0.80]
+  obstacle_radius: 0.04
+  goal_motion_amplitude: 0.015
+  goal_motion_frequency: 0.15
+  obstacle_motion_amplitude: 0.025
+  obstacle_motion_frequency: 0.20
+  waypoint_tolerance: 0.07
+  table_center: [0.40, 0.0, -0.03]
+  table_half_size: [0.55, 0.60, 0.03]
+  obstacle_sampling_mode: workspace_scatter
+  min_goal_obstacle_distance: 0.16
+  min_initial_robot_clearance: 0.08
+  min_obstacle_separation: 0.12
+curriculum:
+  near_target_radius: [0.10, 0.20]
+  far_target_radius: [0.30, 0.40]
+  blocked_start: 0.50
+  blocked_probability_final: 0.0
+  wall_spacing: 0.10
+  waypoint_clearance: 0.12
+  stages:
+    - start: 0.0
+      target_radius: [0.10, 0.20]
+      max_obstacles: 3
+      blocked_probability: 0.0
+    - start: 0.25
+      target_radius: [0.20, 0.30]
+      max_obstacles: 5
+      blocked_probability: 0.0
+    - start: 0.55
+      target_radius: [0.30, 0.40]
+      max_obstacles: 5
+      blocked_probability: 0.0
+reward:
+  goal_distance: 500.0
+  obstacle_proximity: 12.0
+  obstacle_exponent: 26
+  progress: 6.0
+  near_bonus: 5.0
+  near_radius: 0.20
+  precision_bonus: 15.0
+  precision_tolerance: 0.05
+  precision_bonus_mode: per_step
+  safety_penalty: 70.0
+  safety_distance: 0.07
+  collision_penalty: 45.0
+  action_smoothness: 1.0
+  giveup_penalty: 40.0
+  scale: 0.10
+  waypoint_progress: 0.0
+  waypoint_reach_bonus: 0.0
+  waypoint_goal_discount: 1.0
+training:
+  steps: 300000
+  seeds: [0, 1, 2]
+  device: cuda
+  cpu_threads: 1
+  learning_rate: 0.0003
+  gamma: 0.99
+  net_arch: [256, 256]
+evaluation:
+  every_steps: 25000
+  validation_episodes_per_k: 4
+  episodes_per_k: 20
+  seed_start: 10000
+  test_seed_start: 20000
+  curriculum_progress: 1.0
+  force_unblocked_normal: true
+algorithms:
+  sac:
+    batch_size: 256
+    buffer_size: 300000
+    learning_starts: 5000
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    target_entropy: auto
+  ppo:
+    n_steps: 1000
+    batch_size: 250
+    n_epochs: 10
+    gae_lambda: 0.95
+    clip_range: 0.20
+    ent_coef: 0.0
+    vf_coef: 0.5
+    max_grad_norm: 0.5

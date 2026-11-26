@@ -1,0 +1,16 @@
+.venv/
+.python/
+.cache/
+.upstream/
+__pycache__/
+.pytest_cache/
+课件/
+
+# Ignore raw training runs except the frozen Stage 1 benchmark referenced by configs/tests
+runs/*
+!runs/student1/
+runs/student1/*
+!runs/student1/stage1_planner/
+runs/student1/stage1_planner/*
+!runs/student1/stage1_planner/fixed_scenes_dev160.json
+!runs/student1/stage1_planner/baseline_bench.json

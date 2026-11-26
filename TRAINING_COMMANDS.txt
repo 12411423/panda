@@ -1,0 +1,166 @@
+Panda MuJoCo + SAC/PPO 操作指令
+更新时间：2026-11-17（Asia/Shanghai）
+
+18:40完成更新：本轮300000步训练及冻结分析均已结束，没有启动下一轮。
+新配对100回合成功率：旧300k 16%、旧600k 29%、新300k 13%；本轮方案未改善成绩。
+5障碍训练曝光178回合；覆盖问题修复，但到达能力仍弱。该改进配置仅作为实验保留。
+详细结论：runs/improve_20261117_300k_01/analysis/REPORT.md
+下列“已启动/完成后”等文字保留任务启动时的说明，实际当前状态以上述完成更新为准。
+
+本轮进展：旧SAC已完成600000步，独立测试成功率23%；发现5障碍训练零曝光及后段固定验证退化。
+现已启动唯一一组课程改进SAC，预算300000步；三段各100000步，奖励/控制/网络不变。
+当前进程及完成状态：runs/improve_20261117_300k_01/job_status.json
+训练日志：runs/improve_20261117_300k_01/training.log
+完成后自动冻结比较旧300k、旧600k、新300k，报告位于该目录analysis/REPORT.md。
+本轮不会自动追加下一组。不要重复启动本轮任务。
+
+后续手工复现实验时，可使用新配置和全新输出目录（此处只列命令，不在本文执行）：
+./scripts/python.sh train_panda.py --config configs/panda_v14_curriculum.yaml --algorithm sac --steps 300000 --seed 0 --device cuda --output-dir runs/my_new_300k_run
+
+以下保留最初的验证与六次600k基线操作方案，属于历史方案，不是本轮执行预算。
+
+工程：/home/sustech/panda_sac_project
+实现：guide_reconstruction_v1（按课件重建，缺失参数使用已列明的工程假设）
+本文件提供人工执行命令，不会自动启动训练。按节复制，不要把整份txt当shell脚本执行。
+不要与Ballbot、击球或旧panda_rl_compare的环境及权重混用。
+
+一、当前状态
+
+官方Panda + 独立Python/CUDA环境、45维观测、3维动作、DLS IK、真实物理积分、
+表6奖励、动态目标/动态障碍/航点、SAC/PPO、评测和渲染入口已具备。
+已做两个算法的CPU功能检查；旧课程SAC seed0已完成600000步，PPO尚未正式训练。
+当前没有已经训练好、能保证绕行成功的权重。夹爪固定打开，没有抓取物体。
+
+二、开始前验证（不启动正式训练）
+
+cd /home/sustech/panda_sac_project
+
+查看任务假设：
+cat RECONSTRUCTION_REPORT.md
+
+自动检查：
+./scripts/python.sh -m pytest -q -p no:cacheprovider tests
+
+任务冒烟，核对nq=9 nv=9 nu=8 obs=[45] action=[3]：
+./scripts/python.sh -m sac_mujoco.envs.panda_paper_like --smoke-test
+
+查看配置，不开始训练：
+./scripts/python.sh train_panda.py --algorithm sac --dry-run
+./scripts/python.sh train_panda.py --algorithm ppo --dry-run
+
+可选：创建一个全新手工检查目录；以下变量保持在同一个终端：
+PANDA_CHECK_DIR="/home/sustech/panda_sac_project/runs/manual_check_$(date +%Y%m%d_%H%M%S_%N)"
+mkdir -p "$PANDA_CHECK_DIR"
+
+真实RTX5090 CUDA运算及动态库来源检查：
+./scripts/python.sh scripts/check_runtime.py "$PANDA_CHECK_DIR/runtime.json"
+
+三个250步回合的无学习物理检查：
+./scripts/python.sh scripts/check_task.py --output "$PANDA_CHECK_DIR/task.json"
+
+可选算法短检查：实际执行32个交互步及少量梯度更新，使用CPU和8步回合，不能当成绩：
+./scripts/python.sh train_panda.py --algorithm sac --smoke-test --output-dir "$PANDA_CHECK_DIR/sac_smoke"
+./scripts/python.sh train_panda.py --algorithm ppo --smoke-test --output-dir "$PANDA_CHECK_DIR/ppo_smoke"
+
+三、正式训练：每次只运行一条，检查上一条结束后再继续
+
+先创建本组实验的父目录；下面六个子目录由训练程序创建，不要提前mkdir：
+
+cd /home/sustech/panda_sac_project
+PANDA_RUN_ROOT="/home/sustech/panda_sac_project/runs/compare_$(date +%Y%m%d_%H%M%S_%N)"
+mkdir -p "$PANDA_RUN_ROOT"
+printf '%s\n' "$PANDA_RUN_ROOT"
+
+记下打印的路径。重开终端后，手动把PANDA_RUN_ROOT赋为该原路径再继续。
+保持前台运行，Ctrl+C表示中断。不要同时启动六个任务。
+
+1. SAC，seed=0，600000步，5000步后开始学习：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm sac --steps 600000 --seed 0 --device cuda --output-dir "$PANDA_RUN_ROOT/sac_seed0"
+
+2. PPO，seed=0，同样600000步：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm ppo --steps 600000 --seed 0 --device cuda --output-dir "$PANDA_RUN_ROOT/ppo_seed0"
+
+3. SAC，seed=1：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm sac --steps 600000 --seed 1 --device cuda --output-dir "$PANDA_RUN_ROOT/sac_seed1"
+
+4. PPO，seed=1：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm ppo --steps 600000 --seed 1 --device cuda --output-dir "$PANDA_RUN_ROOT/ppo_seed1"
+
+5. SAC，seed=2：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm sac --steps 600000 --seed 2 --device cuda --output-dir "$PANDA_RUN_ROOT/sac_seed2"
+
+6. PPO，seed=2：
+./scripts/python.sh train_panda.py --config configs/panda_v13.yaml --algorithm ppo --steps 600000 --seed 2 --device cuda --output-dir "$PANDA_RUN_ROOT/ppo_seed2"
+
+总预算：2算法 x 3训练种子 x 600000 = 3600000交互步，不包含验证/测试步。
+两算法共用场景、奖励、观测、动作、课程、评测种子和交互步预算；各自更新规则不同。
+不要在这六次实验之间改源码、资产、依赖或配置，否则无法组成同一组比较。
+PPO预算与评测间隔必须整除n_steps=1000，否则程序会拒绝而非悄悄多跑。
+本机尚无正式训练耗时证据，不照搬课件Windows的耗时。
+
+主要输出：
+  effective_config.yaml     实际生效参数
+  manifest.json             算法、种子、依赖、源码哈希、预算
+  train.monitor.csv         回合奖励、步数、safe和accuracy
+  logs/progress.csv         SB3训练日志
+  evaluation_25000.json...   每25000步固定验证，每档4回合，共20回合
+  sac_panda.zip / ppo_panda.zip             最终预算模型
+  sac_panda_best.zip / ppo_panda_best.zip   固定验证成功率最佳模型
+  best_selection.json       best选择依据
+  test_final.json           最终预算策略独立测试，每档20回合，共100回合
+  result.json               正常结束汇总；不等于性能验收通过
+  failure.json              失败/中断时产生；不得当作完成实验
+
+没有精确续训：不要使用课件原版--resume，不要覆盖已有输出目录。
+Windows原版.pt不能直接加载，本工程SB3权重使用.zip。
+训练分数和mean20受课程难度影响；best按固定远目标验证成功率选择。
+
+四、评测单个模型（训练完成后）
+
+以SAC seed0为例，使用本次保存的effective_config.yaml，防止误用后来修改的配置。
+PPO将sac_seed0/sac_panda.zip分别换为ppo_seed0/ppo_panda.zip。
+默认CPU确定性推理、固定远目标口径，每档20回合，k=1..5共100回合：
+
+./scripts/python.sh eval_success.py --config "$PANDA_RUN_ROOT/sac_seed0/effective_config.yaml" --checkpoint "$PANDA_RUN_ROOT/sac_seed0/sac_panda.zip" --episodes 20 --seed-start 20000 --output "$PANDA_RUN_ROOT/sac_seed0/success_manual.json"
+
+./scripts/python.sh eval_obstacle_sweep.py --config "$PANDA_RUN_ROOT/sac_seed0/effective_config.yaml" --checkpoint "$PANDA_RUN_ROOT/sac_seed0/sac_panda.zip" --episodes 20 --seed-start 20000 --output "$PANDA_RUN_ROOT/sac_seed0/sweep_manual.json"
+
+两条命令复测相同场景，不是200个独立测试回合。正式比较使用已保存的test_final.json。
+另测阻挡场景时，k=2..5共80回合：
+
+./scripts/python.sh eval_success.py --config "$PANDA_RUN_ROOT/sac_seed0/effective_config.yaml" --checkpoint "$PANDA_RUN_ROOT/sac_seed0/sac_panda.zip" --blocked-only --episodes 20 --seed-start 30000 --output "$PANDA_RUN_ROOT/sac_seed0/blocked_manual.json"
+
+指标：
+  reach_rate        曾进入目标0.10m内的回合比例
+  no_collision_rate 整回合无机器人-障碍接触的比例
+  success_rate      到达且全程无上述接触
+  mean_safe_rate    无碰撞控制步比例的回合平均
+  mean_accuracy     误差<=0.05m且无碰撞的控制步比例的回合平均
+  final_distance_mean / position_rmse_mean 距离/跟踪误差，单位m
+  blocked_success_rate / blocked_waypoint_reach_rate 阻挡子集指标；空子集为null
+
+五、视频
+
+先运行无训练控制/渲染演示，不代表避障成功：
+./scripts/python.sh render_panda.py --untrained-demo --backend egl --episodes 1 --num-obstacles 3 --max-steps 100 --output "$PANDA_CHECK_DIR/untrained_task.mp4"
+
+训练完成后渲染实际策略，完整跑3个250步回合：
+./scripts/python.sh render_panda.py --config "$PANDA_RUN_ROOT/sac_seed0/effective_config.yaml" --checkpoint "$PANDA_RUN_ROOT/sac_seed0/sac_panda.zip" --episodes 3 --num-obstacles 5 --seed 42 --backend egl --output "$PANDA_RUN_ROOT/sac_seed0/demo.mp4"
+
+桌面OpenGL后端将--backend egl换为--backend glfw。EGL适用于无显示器/SSH。
+播放，需要图形桌面：
+env -u LD_LIBRARY_PATH -u LD_PRELOAD /usr/bin/ffplay -an -autoexit "$PANDA_RUN_ROOT/sac_seed0/demo.mp4"
+
+按课件表9筛选阻挡、远目标、到达并站稳且无碰撞的回合：
+./scripts/python.sh make_demo_around.py --config "$PANDA_RUN_ROOT/sac_seed0/effective_config.yaml" --checkpoint "$PANDA_RUN_ROOT/sac_seed0/sac_panda.zip" --k 5 --scan 300 --max-render 4 --block-thresh 0.18 --min-block 3 --min-dist 0.35 --reach-tol 0.10 --final-tol 0.07 --output "$PANDA_RUN_ROOT/sac_seed0/demo_around.mp4"
+
+找不到合格回合时仅保存.selection.json，不生成容易场景的替代片；选片不用于统计。
+旧scripts/check_video.py只针对第一阶段240帧/30fps视频，不适用于这里50fps任务视频。
+
+六、六次正式实验完成后比较
+
+./scripts/python.sh compare_panda.py "$PANDA_RUN_ROOT/sac_seed0" "$PANDA_RUN_ROOT/ppo_seed0" "$PANDA_RUN_ROOT/sac_seed1" "$PANDA_RUN_ROOT/ppo_seed1" "$PANDA_RUN_ROOT/sac_seed2" "$PANDA_RUN_ROOT/ppo_seed2" --output "$PANDA_RUN_ROOT/comparison"
+
+输出comparison.json和per_seed.csv，按三个独立训练种子报告均值和标准差。
+功能测试、重复策略、失败/中断、不等预算、源码不一致或缺失配对场景不能作为完整比较。
+最终是否学会、是否达到课件指标，需要正式训练和独立评测确认。

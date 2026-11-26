@@ -1,0 +1,367 @@
+{
+  "benchmark_config": "/home/sustech/panda_sac_project/configs/panda_v14_aligned.yaml",
+  "models": {
+    "b0": {
+      "training": {
+        "actual_timesteps": 600000,
+        "learning_updates": 595000,
+        "training_seconds": 3195.890465405988,
+        "evaluation_seconds": 316.3647591510089,
+        "best_fixed_eval_success": 0.55,
+        "max_ep_rew_mean": 138.07914476,
+        "final_ep_rew_mean": -399.77605446,
+        "final_ent_coef": 0.07617995142936707,
+        "final_critic_loss": 24.42548942565918
+      },
+      "final": {
+        "checkpoint": "/home/sustech/panda_sac_project/runs/baseline_20261125_1700/b0_no_waypoint_600k/sac_seed0/sac_panda.zip",
+        "k0": {
+          "episodes": 20,
+          "reach_rate": 0.85,
+          "hit_005_rate": 0.75,
+          "final_distance_mean": 0.07067482374055886
+        },
+        "normal_macro_success": 0.5599999999999999,
+        "normal_reach_rate": 0.79,
+        "normal_no_collision_rate": 0.69,
+        "normal_per_k": {
+          "1": {
+            "success_rate": 0.9,
+            "reach_rate": 0.95,
+            "no_collision_rate": 0.95,
+            "mean_safe_rate": 0.9944000000000001,
+            "mean_accuracy": 0.1464,
+            "final_distance_mean": 0.0996159962999349
+          },
+          "2": {
+            "success_rate": 0.75,
+            "reach_rate": 0.85,
+            "no_collision_rate": 0.9,
+            "mean_safe_rate": 0.9720000000000001,
+            "mean_accuracy": 0.1034,
+            "final_distance_mean": 0.10571777108736866
+          },
+          "3": {
+            "success_rate": 0.35,
+            "reach_rate": 0.75,
+            "no_collision_rate": 0.6,
+            "mean_safe_rate": 0.8844000000000001,
+            "mean_accuracy": 0.038599999999999995,
+            "final_distance_mean": 0.14112709970120435
+          },
+          "4": {
+            "success_rate": 0.5,
+            "reach_rate": 0.85,
+            "no_collision_rate": 0.5,
+            "mean_safe_rate": 0.8290000000000001,
+            "mean_accuracy": 0.0284,
+            "final_distance_mean": 0.17476000022025923
+          },
+          "5": {
+            "success_rate": 0.3,
+            "reach_rate": 0.55,
+            "no_collision_rate": 0.5,
+            "mean_safe_rate": 0.7534,
+            "mean_accuracy": 0.013800000000000002,
+            "final_distance_mean": 0.17553411662198565
+          }
+        },
+        "blocked_macro_success": 0.1,
+        "blocked_reach_rate": 0.8,
+        "blocked_no_collision_rate": 0.1,
+        "blocked_waypoint_reach_rate": 0.025,
+        "blocked_per_k": {
+          "2": {
+            "success_rate": 0.0,
+            "reach_rate": 0.85,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.1
+          },
+          "3": {
+            "success_rate": 0.2,
+            "reach_rate": 0.9,
+            "no_collision_rate": 0.2,
+            "waypoint_reach_rate": 0.0
+          },
+          "4": {
+            "success_rate": 0.1,
+            "reach_rate": 0.85,
+            "no_collision_rate": 0.1,
+            "waypoint_reach_rate": 0.0
+          },
+          "5": {
+            "success_rate": 0.1,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.1,
+            "waypoint_reach_rate": 0.0
+          }
+        }
+      },
+      "best": {
+        "checkpoint": "/home/sustech/panda_sac_project/runs/baseline_20261125_1700/b0_no_waypoint_600k/sac_seed0/sac_panda_best.zip",
+        "k0": {
+          "episodes": 20,
+          "reach_rate": 0.85,
+          "hit_005_rate": 0.65,
+          "final_distance_mean": 0.0623409960718004
+        },
+        "normal_macro_success": 0.6,
+        "normal_reach_rate": 0.79,
+        "normal_no_collision_rate": 0.74,
+        "normal_per_k": {
+          "1": {
+            "success_rate": 0.9,
+            "reach_rate": 0.95,
+            "no_collision_rate": 0.95,
+            "mean_safe_rate": 0.9987999999999999,
+            "mean_accuracy": 0.13520000000000001,
+            "final_distance_mean": 0.08765252574606378
+          },
+          "2": {
+            "success_rate": 0.9,
+            "reach_rate": 1.0,
+            "no_collision_rate": 0.9,
+            "mean_safe_rate": 0.9789999999999999,
+            "mean_accuracy": 0.179,
+            "final_distance_mean": 0.088020247682581
+          },
+          "3": {
+            "success_rate": 0.6,
+            "reach_rate": 0.75,
+            "no_collision_rate": 0.8,
+            "mean_safe_rate": 0.9572,
+            "mean_accuracy": 0.11960000000000001,
+            "final_distance_mean": 0.1251138803265866
+          },
+          "4": {
+            "success_rate": 0.35,
+            "reach_rate": 0.65,
+            "no_collision_rate": 0.65,
+            "mean_safe_rate": 0.8513999999999999,
+            "mean_accuracy": 0.048,
+            "final_distance_mean": 0.16089587423689078
+          },
+          "5": {
+            "success_rate": 0.25,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.4,
+            "mean_safe_rate": 0.7380000000000001,
+            "mean_accuracy": 0.0536,
+            "final_distance_mean": 0.1586739318201458
+          }
+        },
+        "blocked_macro_success": 0.0,
+        "blocked_reach_rate": 0.5625,
+        "blocked_no_collision_rate": 0.0,
+        "blocked_waypoint_reach_rate": 0.025,
+        "blocked_per_k": {
+          "2": {
+            "success_rate": 0.0,
+            "reach_rate": 0.65,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.1
+          },
+          "3": {
+            "success_rate": 0.0,
+            "reach_rate": 0.4,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          },
+          "4": {
+            "success_rate": 0.0,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          },
+          "5": {
+            "success_rate": 0.0,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          }
+        }
+      }
+    },
+    "b1": {
+      "training": {
+        "actual_timesteps": 600000,
+        "learning_updates": 595000,
+        "training_seconds": 3215.1875854039536,
+        "evaluation_seconds": 317.48830740003905,
+        "best_fixed_eval_success": 0.55,
+        "max_ep_rew_mean": 138.07914476,
+        "final_ep_rew_mean": -282.12535741000005,
+        "final_ent_coef": 0.07380787283182144,
+        "final_critic_loss": 17.413677215576172
+      },
+      "final": {
+        "checkpoint": "/home/sustech/panda_sac_project/runs/baseline_20261125_1700/b1_waypoint_600k/sac_seed0/sac_panda.zip",
+        "k0": {
+          "episodes": 20,
+          "reach_rate": 0.9,
+          "hit_005_rate": 0.65,
+          "final_distance_mean": 0.08157944996069026
+        },
+        "normal_macro_success": 0.5600000000000002,
+        "normal_reach_rate": 0.66,
+        "normal_no_collision_rate": 0.75,
+        "normal_per_k": {
+          "1": {
+            "success_rate": 0.8,
+            "reach_rate": 0.85,
+            "no_collision_rate": 0.95,
+            "mean_safe_rate": 0.9969999999999999,
+            "mean_accuracy": 0.21880000000000002,
+            "final_distance_mean": 0.10845772633234874
+          },
+          "2": {
+            "success_rate": 0.9,
+            "reach_rate": 0.95,
+            "no_collision_rate": 0.95,
+            "mean_safe_rate": 0.9945999999999999,
+            "mean_accuracy": 0.0234,
+            "final_distance_mean": 0.12327646781730003
+          },
+          "3": {
+            "success_rate": 0.45,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.75,
+            "mean_safe_rate": 0.9549999999999998,
+            "mean_accuracy": 0.016,
+            "final_distance_mean": 0.1737959390875175
+          },
+          "4": {
+            "success_rate": 0.45,
+            "reach_rate": 0.5,
+            "no_collision_rate": 0.7,
+            "mean_safe_rate": 0.8398,
+            "mean_accuracy": 0.028200000000000003,
+            "final_distance_mean": 0.1862920928937169
+          },
+          "5": {
+            "success_rate": 0.2,
+            "reach_rate": 0.4,
+            "no_collision_rate": 0.4,
+            "mean_safe_rate": 0.7888,
+            "mean_accuracy": 0.004,
+            "final_distance_mean": 0.28396668833743643
+          }
+        },
+        "blocked_macro_success": 0.175,
+        "blocked_reach_rate": 0.275,
+        "blocked_no_collision_rate": 0.8375,
+        "blocked_waypoint_reach_rate": 0.0,
+        "blocked_per_k": {
+          "2": {
+            "success_rate": 0.1,
+            "reach_rate": 0.2,
+            "no_collision_rate": 0.85,
+            "waypoint_reach_rate": 0.0
+          },
+          "3": {
+            "success_rate": 0.25,
+            "reach_rate": 0.3,
+            "no_collision_rate": 0.9,
+            "waypoint_reach_rate": 0.0
+          },
+          "4": {
+            "success_rate": 0.15,
+            "reach_rate": 0.3,
+            "no_collision_rate": 0.85,
+            "waypoint_reach_rate": 0.0
+          },
+          "5": {
+            "success_rate": 0.2,
+            "reach_rate": 0.3,
+            "no_collision_rate": 0.75,
+            "waypoint_reach_rate": 0.0
+          }
+        }
+      },
+      "best": {
+        "checkpoint": "/home/sustech/panda_sac_project/runs/baseline_20261125_1700/b1_waypoint_600k/sac_seed0/sac_panda_best.zip",
+        "k0": {
+          "episodes": 20,
+          "reach_rate": 0.85,
+          "hit_005_rate": 0.65,
+          "final_distance_mean": 0.0623409960718004
+        },
+        "normal_macro_success": 0.6,
+        "normal_reach_rate": 0.79,
+        "normal_no_collision_rate": 0.74,
+        "normal_per_k": {
+          "1": {
+            "success_rate": 0.9,
+            "reach_rate": 0.95,
+            "no_collision_rate": 0.95,
+            "mean_safe_rate": 0.9987999999999999,
+            "mean_accuracy": 0.13520000000000001,
+            "final_distance_mean": 0.08765252574606378
+          },
+          "2": {
+            "success_rate": 0.9,
+            "reach_rate": 1.0,
+            "no_collision_rate": 0.9,
+            "mean_safe_rate": 0.9789999999999999,
+            "mean_accuracy": 0.179,
+            "final_distance_mean": 0.088020247682581
+          },
+          "3": {
+            "success_rate": 0.6,
+            "reach_rate": 0.75,
+            "no_collision_rate": 0.8,
+            "mean_safe_rate": 0.9572,
+            "mean_accuracy": 0.11960000000000001,
+            "final_distance_mean": 0.1251138803265866
+          },
+          "4": {
+            "success_rate": 0.35,
+            "reach_rate": 0.65,
+            "no_collision_rate": 0.65,
+            "mean_safe_rate": 0.8513999999999999,
+            "mean_accuracy": 0.048,
+            "final_distance_mean": 0.16089587423689078
+          },
+          "5": {
+            "success_rate": 0.25,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.4,
+            "mean_safe_rate": 0.7380000000000001,
+            "mean_accuracy": 0.0536,
+            "final_distance_mean": 0.1586739318201458
+          }
+        },
+        "blocked_macro_success": 0.0,
+        "blocked_reach_rate": 0.5625,
+        "blocked_no_collision_rate": 0.0,
+        "blocked_waypoint_reach_rate": 0.025,
+        "blocked_per_k": {
+          "2": {
+            "success_rate": 0.0,
+            "reach_rate": 0.65,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.1
+          },
+          "3": {
+            "success_rate": 0.0,
+            "reach_rate": 0.4,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          },
+          "4": {
+            "success_rate": 0.0,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          },
+          "5": {
+            "success_rate": 0.0,
+            "reach_rate": 0.6,
+            "no_collision_rate": 0.0,
+            "waypoint_reach_rate": 0.0
+          }
+        }
+      }
+    }
+  }
+}
