@@ -6,7 +6,7 @@ from time import perf_counter
 import gymnasium as gym
 import numpy as np
 
-from research.planner.joint_path import MuJoCoArmChecker
+from research.planner.joint_path import MuJoCoArmChecker, segment_free
 from research.planner.reachability import ReachabilitySubgoalPlanner
 from research.planner.stagnation import ProgressMonitor
 from research.planner.waypoint import _orthonormal_frame, generate_candidate_waypoints, is_line_blocked
@@ -15,7 +15,7 @@ from sac_mujoco.envs.panda_paper_like import PandaPaperLikeEnv
 from sac_mujoco.rewards import compute_reward
 
 HIER_CONFIG = ROOT / "configs/panda_hier.yaml"
-PLANNER_MODES = ("geometric", "reachability", "reachability_stagnation")
+PLANNER_MODES = ("geometric", "reachability", "reachability_stagnation", "none")
 LAYOUTS = ("normal", "wall", "u_shape", "narrow_passage")
 
 
@@ -37,6 +37,9 @@ class PandaHierEnv(PandaPaperLikeEnv):
         self.planner_mode = self.hierarchy["planner_mode"]
         if self.planner_mode not in PLANNER_MODES:
             raise ValueError(f"Unknown planner mode: {self.planner_mode}")
+        self.obs_goal_mode = self.hierarchy.get("obs_goal_mode", "final_goal")
+        if self.obs_goal_mode not in ("final_goal", "active_subgoal"):
+            raise ValueError(f"Unknown observation goal mode: {self.obs_goal_mode}")
         task = self.config["task"]
         if task["success_tolerance"] != 0.10:
             raise ValueError("Hierarchical episode success requires success_tolerance = 0.10")
@@ -164,6 +167,11 @@ class PandaHierEnv(PandaPaperLikeEnv):
         # Seed once for both the hierarchy sampler and the parent's motion phases.
         gym.Env.reset(self, seed=seed)
         options = dict(options or {})
+        static_probability = self.config["curriculum"].get("stage3_static_train_probability", 0.0)
+        if (static_probability > 0 and self.stage_idx == 3 and not self.evaluation
+                and not options.keys() & {"goal_position", "obstacle_positions", "freeze_objects"}
+                and self.np_random.random() < static_probability):
+            options["freeze_objects"] = True
         stage = self.stages[self.stage_idx]
         layout, k = self._scene_spec(options, stage)
         options.pop("layout", None)
@@ -183,9 +191,14 @@ class PandaHierEnv(PandaPaperLikeEnv):
                     reward_terms={})
         return self._output(obs, info)
 
-    def _plan(self):
+    def _plan(self, is_replan: bool = False):
         obstacles = self.obstacles[:self.num_obstacles]
-        if self.planner_mode == "geometric":
+        if self.planner_mode == "none":
+            queue = [self.goal.copy()]
+            self.plan_source = "none"
+            self.plan_feasible = True
+            self.planning_time_ms += 0.0
+        elif self.planner_mode == "geometric":
             start = perf_counter()
             blocked, _ = is_line_blocked(self.tcp, self.goal, obstacles, obs_radius=self.planner.obs_radius)
             queue = [self.goal.copy()]
@@ -200,19 +213,44 @@ class PandaHierEnv(PandaPaperLikeEnv):
             self.plan_feasible = bool(queue)
             self.planning_time_ms += (perf_counter() - start) * 1000
         else:
-            plan = self.planner.plan(self.data.qpos[self.qadr].copy(), self.goal, obstacles,
-                                     seed=int(self.np_random.integers(2**31)))
-            self.plan_source = plan["source"]
-            self.plan_feasible = plan["feasible"]
+            q_curr = self.data.qpos[self.qadr].copy()
+            seed = int(self.np_random.integers(2**31))
+            plan = self.planner.plan(q_curr, self.goal, obstacles, seed=seed)
             self.planning_time_ms += plan["planning_time_ms"]
-            queue = list(plan["subgoal_queue"]) if self.plan_feasible else []
-            # The last RRT waypoint is the IK approximation of the final goal.
-            if self.plan_source == "rrt_connect" and queue:
-                queue.pop()
+            queue = []
+            if (is_replan and self.hierarchy.get("retain_valid_queue_on_replan_failure", False)
+                    and not plan["feasible"] and self.plan_feasible and len(self.subgoal_queue) > 1):
+                start = perf_counter()
+                prev_queue = [*self.subgoal_queue[:-1], self.goal.copy()]
+                if self._queue_segments_free(prev_queue, obstacles, q_curr, seed=seed):
+                    queue = prev_queue
+                    self.planning_time_ms += (perf_counter() - start) * 1000
+            if not queue:
+                self.plan_source = plan["source"]
+                self.plan_feasible = plan["feasible"]
+                queue = list(plan["subgoal_queue"]) if self.plan_feasible else []
+                # The last RRT waypoint is the IK approximation of the final goal.
+                if self.plan_source == "rrt_connect" and queue:
+                    queue.pop()
         if not queue or not np.array_equal(queue[-1], self.goal):
             queue.append(self.goal.copy())
         self.subgoal_queue = queue
         self._activate_head()
+
+    def _queue_segments_free(self, queue, obstacles, q_curr, *, seed):
+        checker = self.planner.checker
+        safety_margin = self.planner.safety_margin
+        checker.sync_obstacles(obstacles)
+
+        def in_collision(q):
+            return checker.in_collision(q, safety_margin=safety_margin)
+
+        for index, target in enumerate(queue):
+            q_next = checker.solve_ik(target, q_curr, safety_margin=safety_margin, seed=seed + index + 1)
+            if q_next is None or not segment_free(q_curr, q_next, in_collision, max_step=0.04):
+                return False
+            q_curr = q_next
+        return True
 
     @property
     def is_final_stage(self):
@@ -226,7 +264,11 @@ class PandaHierEnv(PandaPaperLikeEnv):
         self.data.mocap_pos[self.waypoint_mocap] = self.waypoint if self.waypoint_active else [5, 0, -5]
 
     def _output(self, obs, info):
-        obs[12:15] = self.active_subgoal - self.tcp
+        subgoal_relative = self.active_subgoal - self.tcp
+        obs[12:15] = subgoal_relative
+        if self.obs_goal_mode == "active_subgoal" and not self.is_final_stage:
+            obs[6:9] = subgoal_relative
+            obs[9:12] = 0.0  # Intermediate waypoints are fixed until a switch or replan.
         info.update(layout=self.layout, planner_mode=self.planner_mode, plan_source=self.plan_source,
                     plan_feasible=self.plan_feasible, replan_count=self.replan_count,
                     planning_time_ms=self.planning_time_ms, subgoals_reached=self.subgoals_reached,
@@ -239,8 +281,16 @@ class PandaHierEnv(PandaPaperLikeEnv):
             raise RuntimeError("Call reset() before stepping a new episode")
         previous_action = self.previous_action
         precision_paid = self.precision_paid
+        prev_ever_reached = self.ever_reached
+        prev_ever_collision = self.ever_collision
         # The base step owns IK, all ten contact checks and the true-goal episode metrics.
         obs, reward, terminated, truncated, info = super().step(action)
+        first_clean_goal_event = (not prev_ever_reached and self.ever_reached
+                                  and not prev_ever_collision and not self.ever_collision)
+        reward_cfg = self.config["reward"]
+        clean_bonus = float(reward_cfg.get("clean_goal_first_bonus", 0.0))
+        if clean_bonus > 0.0:
+            info["first_clean_goal_event"] = first_clean_goal_event
         self.min_link_clearance = min(self.min_link_clearance, info["min_distance"])
         self.subgoal_queue[-1] = self.goal.copy()
         if self.is_final_stage:
@@ -251,8 +301,12 @@ class PandaHierEnv(PandaPaperLikeEnv):
             stagnant = False
         else:
             stagnant = self.planner_mode == "reachability_stagnation" and self.progress_monitor.update(distance)
-        reached_subgoal = not self.is_final_stage and distance <= self.hierarchy["subgoal_tolerance"]
+        reached_subgoal = False
         if not self.is_final_stage:
+            narrow_tol = self.hierarchy.get("narrow_intermediate_tolerance")
+            tolerance = (float(narrow_tol) if self.layout == "narrow_passage" and narrow_tol is not None
+                         else self.hierarchy["subgoal_tolerance"])
+            reached_subgoal = distance <= tolerance
             self.precision_paid = precision_paid
             info["precision_event"] = False
             reward, info["reward_terms"] = compute_reward(
@@ -260,7 +314,19 @@ class PandaHierEnv(PandaPaperLikeEnv):
                 obstacle_distances=info["obstacle_distances"], collision=info["collision"],
                 action=self.previous_action, previous_action=previous_action, precision_event=False,
                 truncated=False, waypoint_reach_event=reached_subgoal and not info["collision"],
+                first_clean_goal_event=first_clean_goal_event,
             )
+        elif clean_bonus > 0.0:
+            bonus = clean_bonus if first_clean_goal_event else 0.0
+            if first_clean_goal_event:
+                step_clip_min = reward_cfg.get("step_clip_min")
+                if step_clip_min is None:
+                    reward += reward_cfg["scale"] * bonus
+                else:
+                    # Recover the raw total so the floor applies only after adding the bonus.
+                    raw_total = reward_cfg["scale"] * sum(info["reward_terms"].values())
+                    reward = float(max(raw_total + reward_cfg["scale"] * bonus, step_clip_min))
+            info["reward_terms"]["clean_goal_first_bonus"] = bonus
         self.prev_subgoal_distance = distance
         if reached_subgoal:
             self.subgoal_queue.pop(0)
@@ -268,7 +334,7 @@ class PandaHierEnv(PandaPaperLikeEnv):
             self._activate_head()
             self.progress_monitor.notify_switch()
         elif stagnant and self.replan_count < self.hierarchy["max_replans"]:
-            self._plan()
+            self._plan(is_replan=True)
             self.replan_count += 1
             self.progress_monitor.notify_switch()
         else:

@@ -48,7 +48,19 @@ def load_config(path=DEFAULT_CONFIG):
         disc = reward["waypoint_goal_discount"]
         if not _is_finite_number(disc) or not 0 <= disc <= 1:
             raise ValueError("reward.waypoint_goal_discount must be in [0, 1]")
-    stages = config["curriculum"].get("stages")
+    clean_bonus = reward.get("clean_goal_first_bonus", 0.0)
+    if not _is_finite_number(clean_bonus) or clean_bonus < 0:
+        raise ValueError("reward.clean_goal_first_bonus must be a nonnegative finite number")
+    curriculum = config["curriculum"]
+    static_probability = curriculum.get("stage3_static_train_probability", 0.0)
+    if not _is_finite_number(static_probability) or not 0 <= static_probability <= 1:
+        raise ValueError("curriculum.stage3_static_train_probability must be in [0, 1]")
+    hierarchy = config.get("hierarchy")
+    if isinstance(hierarchy, dict):
+        narrow_tolerance = hierarchy.get("narrow_intermediate_tolerance")
+        if narrow_tolerance is not None and (not _is_finite_number(narrow_tolerance) or narrow_tolerance <= 0):
+            raise ValueError("hierarchy.narrow_intermediate_tolerance must be a positive finite number")
+    stages = curriculum.get("stages")
     if stages is not None:
         starts = [stage["start"] for stage in stages]
         if not starts or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= 1:

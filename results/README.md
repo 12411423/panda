@@ -12,6 +12,7 @@ This directory archives the verified baseline and hierarchical SAC checkpoints, 
 - `stage2_m4_v2_600k/`: Stage 2 v2 run (`sac_panda_best.zip` at 75k + `sac_panda.zip` at 600k + `eval/*.json` + `m4_v2_summary.json` + `logs/progress.csv` + `train.monitor.csv`).
 - `stage2_m4_v3_and_m3_600k/`: Stage 2 v3 adaptive curriculum (`M4-v3`) & fixed curriculum (`M3-fixed`) 600k runs (`m4_v3_600k/` + `m3_fixed_600k/` best/final checkpoints, `eval/*.json`, `stage2_v3_summary.json`, `m4_v3_summary.json`, `logs/progress.csv`, `train.monitor.csv`).
 - `stage2_ablation_m1_m2_600k/`: Stage 2 ablation runs (`M1` geometric + adaptive, `M2` reachability + adaptive, 600k each) and combined M1–M4 summary (`ablation_m1_m4_summary.json`, `m1_summary.json`, `eval/*.json`, `m1_geometric_600k/`, `m2_reachability_600k/`).
+- `stage2_overnight_20261207/`: `B0-adaptive` (no-waypoint + adaptive curriculum, 600k) and M4 stability/performance ablations (`Exp-1` 600k replay, `Exp-2` clean-goal bonus, `Exp-3` Stage 3 25% static training, `Exp-4` 600k replay + 25% static, `Exp-5` 900k extension) with `overnight_summary.json`, `eval/*.json`, logs, and key best/final checkpoints.
 
 ## 160-Scene Known-Solvable Fixed Benchmark Summary
 
@@ -31,6 +32,12 @@ This directory archives the verified baseline and hierarchical SAC checkpoints, 
 | M3-fixed `600k final` (600k) | 51.4% | 35.9% | 21.6% | 5.3% | 24.2% | 26.3% |
 | M4-v3 `600k best` (400k, Stage 3) | 70.3% | 51.3% | 64.9% | 31.6% | 52.6% | 48.1% |
 | M4-v3 `600k final` (600k) | 56.8% | 48.7% | 8.1% | 5.3% | 24.2% | 27.5% |
+| B0-adaptive `600k best/final` (600k) | 51.4% | 51.3% | 40.5% | 5.3% | 37.9% | 34.4% |
+| Exp-1 `buf600k best` (450k) | 70.3% | 71.8% | 48.6% | 26.3% | 53.7% | 48.7% |
+| Exp-1 `buf600k final` (600k) | 59.5% | 41.0% | 21.6% | 5.3% | 26.3% | 29.4% |
+| Exp-3 `static25 best/final` (350k/600k) | 67.6% / 59.5% | 51.3% / 51.3% | 51.4% / 43.2% | 5.3% / 21.1% | 42.1% / 42.1% | 40.6% / 38.8% |
+| Exp-4 `buf600k+static25 best/final` (600k) | 75.7% | 59.0% | 40.5% | 21.1% | 44.2% | 43.8% |
+| Exp-5 `900k final` (900k) | 48.6% | 53.8% | 40.5% | 21.1% | 42.1% | 36.2% |
 
 ## Module Contribution Breakdown (Known-Solvable Blocked, 95 scenes)
 
