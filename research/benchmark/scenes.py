@@ -1,18 +1,25 @@
 """Generate and C-space pre-screen the fixed 160-scene development benchmark."""
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 
+from sac_mujoco.config import ROOT, load_config
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+
 from research.planner.joint_path import MuJoCoArmChecker, rrt_connect
 from research.planner.waypoint import _orthonormal_frame
-from sac_mujoco.config import ROOT, load_config
 from sac_mujoco.envs.panda_paper_like import PandaPaperLikeEnv
 
 ALIGNED_CONFIG = ROOT / "configs/panda_v14_aligned.yaml"
 OUT_PATH = ROOT / "runs/student1/stage1_planner/fixed_scenes_dev160.json"
+DEFAULT_SEED = 70000
 
 
 def _sample_far_goal(rng: np.random.Generator, start: np.ndarray, low: np.ndarray, high: np.ndarray, radii=(0.34, 0.42)) -> np.ndarray:
@@ -73,7 +80,11 @@ def _layout_obstacles(
     raise ValueError(f"Unknown structured layout: {layout}")
 
 
-def generate_fixed_benchmark(out_path: Path = OUT_PATH, per_layout: int = 40) -> dict:
+def generate_fixed_benchmark(
+    out_path: Path = OUT_PATH, per_layout: int = 40, *,
+    seed: int = DEFAULT_SEED, id_prefix: str = "", output: Path | None = None,
+) -> dict:
+    out_path = Path(out_path if output is None else output)
     cfg = load_config(ALIGNED_CONFIG)
     env = PandaPaperLikeEnv(ALIGNED_CONFIG, config=cfg, evaluation=True)
     checker = MuJoCoArmChecker.from_config(ALIGNED_CONFIG, config=cfg)
@@ -88,10 +99,10 @@ def generate_fixed_benchmark(out_path: Path = OUT_PATH, per_layout: int = 40) ->
         q_start = np.array(cfg["control"]["reset_qpos"][:7], dtype=float)
 
         for layout_idx, layout in enumerate(["normal", "wall", "u_shape", "narrow_passage"]):
-            rng = np.random.default_rng(70000 + layout_idx * 1000)
+            rng = np.random.default_rng(seed + layout_idx * 1000)
             for i in range(per_layout):
-                scene_id = f"{layout}_{i:02d}"
-                scene_seed = 80000 + layout_idx * 1000 + i
+                scene_id = f"{id_prefix}{layout}_{i:02d}"
+                scene_seed = seed + 10000 + layout_idx * 1000 + i
 
                 if layout == "normal":
                     k = (i % 5) + 1
@@ -179,14 +190,24 @@ def generate_fixed_benchmark(out_path: Path = OUT_PATH, per_layout: int = 40) ->
         "summary_by_layout": summary,
         "scenes": scenes,
     }
+    if seed != DEFAULT_SEED or id_prefix:
+        payload.update(benchmark_name="guide2_fixed_heldout", seed=seed, id_prefix=id_prefix)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2) + "\n")
     return payload
 
 
 def main() -> None:
-    payload = generate_fixed_benchmark()
-    print(json.dumps({"total_scenes": payload["total_scenes"], "summary_by_layout": payload["summary_by_layout"], "output": str(OUT_PATH)}, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--id-prefix", default="")
+    parser.add_argument("--output", type=Path, default=OUT_PATH)
+    args = parser.parse_args()
+    if args.seed < 0:
+        parser.error("--seed must be nonnegative")
+    payload = generate_fixed_benchmark(seed=args.seed, id_prefix=args.id_prefix, output=args.output)
+    print(json.dumps({"total_scenes": payload["total_scenes"], "summary_by_layout": payload["summary_by_layout"],
+                      "output": str(args.output)}, indent=2))
 
 
 if __name__ == "__main__":
