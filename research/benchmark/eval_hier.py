@@ -28,11 +28,11 @@ def validation_subset(scenes, per_layout):
     return subset
 
 
-def evaluate_scenes(agent, env, scenes):
+def evaluate_scenes(agent, env, scenes, *, freeze_objects=True):
     records = []
     for scene in scenes:
         options = {k: scene[k] for k in ("goal_position", "num_obstacles", "obstacle_positions", "layout")}
-        obs, _ = env.reset(seed=scene["seed"], options=dict(options, freeze_objects=True))
+        obs, _ = env.reset(seed=scene["seed"], options=dict(options, freeze_objects=freeze_objects))
         while True:
             action, _ = agent.predict(obs, deterministic=True)
             obs, _, terminated, truncated, info = env.step(action)
@@ -55,15 +55,23 @@ def main():
     parser.add_argument("--planner-mode", choices=PLANNER_MODES)
     parser.add_argument("--scenes", type=Path, default=SCENES_PATH)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dynamic", action="store_true")
+    parser.add_argument("--speed-mult", type=float, default=1.0)
+    parser.add_argument("--safety-shield", action="store_true")
     args = parser.parse_args()
     cfg = load_config(args.config)
     if args.planner_mode:
         cfg["hierarchy"]["planner_mode"] = args.planner_mode
+    if args.dynamic and args.speed_mult != 1.0:
+        cfg["task"]["goal_motion_frequency"] = float(cfg["task"]["goal_motion_frequency"]) * args.speed_mult
+        cfg["task"]["obstacle_motion_frequency"] = float(cfg["task"]["obstacle_motion_frequency"]) * args.speed_mult
+    if args.safety_shield:
+        cfg["hierarchy"]["safety_shield"] = True
     scenes = json.loads(args.scenes.read_text())["scenes"]
     agent = SAC.load(args.checkpoint, device="cpu")
     env = PandaHierEnv(args.config, config=cfg, evaluation=True)
     try:
-        episodes = evaluate_scenes(agent, env, scenes)
+        episodes = evaluate_scenes(agent, env, scenes, freeze_objects=not args.dynamic)
     finally:
         env.close()
     summary = _summarize(episodes)

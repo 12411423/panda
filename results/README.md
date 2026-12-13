@@ -14,6 +14,7 @@ This directory archives the verified baseline and hierarchical SAC checkpoints, 
 - `stage2_ablation_m1_m2_600k/`: Stage 2 ablation runs (`M1` geometric + adaptive, `M2` reachability + adaptive, 600k each) and combined M1–M4 summary (`ablation_m1_m4_summary.json`, `m1_summary.json`, `eval/*.json`, `m1_geometric_600k/`, `m2_reachability_600k/`).
 - `stage2_overnight_20261207/`: `B0-adaptive` (no-waypoint + adaptive curriculum, 600k) and M4 stability/performance ablations (`Exp-1` 600k replay, `Exp-2` clean-goal bonus, `Exp-3` Stage 3 25% static training, `Exp-4` 600k replay + 25% static, `Exp-5` 900k extension) with `overnight_summary.json`, `eval/*.json`, logs, and key best/final checkpoints.
 - `stage3_exec_ablation/`: Independent held-out 160-scene set (`heldout_scenes_160.json`, `seed=20261207`, `ho_` prefix, 97 known-solvable occluded scenes) and 6-method × static(0×)/dynamic(1×) zero-training paired execution ablation summary (`exec_ablation_heldout160_summary.json`).
+- `stage4_route_ab_20261213/`: Route A upper-bound ablations (`routeA1_dense_lr`, `routeA2_terminal_lr`), Route B upgrades (`routeB1_obs61d`, `routeB2_joint_res7d`), strictly matched `b0_adaptive_61d` baseline, and `routeB_diag` (`1×/2×/4×` speed & handoff sweeps) with `stage4_summary.json`, manifests, logs, evals, and best/final checkpoints.
 
 ## 160-Scene Known-Solvable Fixed Benchmark Summary
 

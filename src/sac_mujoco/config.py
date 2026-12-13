@@ -51,6 +51,16 @@ def load_config(path=DEFAULT_CONFIG):
     clean_bonus = reward.get("clean_goal_first_bonus", 0.0)
     if not _is_finite_number(clean_bonus) or clean_bonus < 0:
         raise ValueError("reward.clean_goal_first_bonus must be a nonnegative finite number")
+    clean_step_bonus = reward.get("clean_reach_step_bonus", 0.0)
+    if not _is_finite_number(clean_step_bonus) or clean_step_bonus < 0:
+        raise ValueError("reward.clean_reach_step_bonus must be a nonnegative finite number")
+    training = config.get("training")
+    if isinstance(training, dict):
+        if "learning_rate_final" in training:
+            raise ValueError("Use training.learning_rate_end instead of training.learning_rate_final")
+        lr_end = training.get("learning_rate_end")
+        if lr_end is not None and (not _is_finite_number(lr_end) or lr_end <= 0):
+            raise ValueError("training.learning_rate_end must be a positive finite number")
     curriculum = config["curriculum"]
     static_probability = curriculum.get("stage3_static_train_probability", 0.0)
     if not _is_finite_number(static_probability) or not 0 <= static_probability <= 1:
@@ -60,6 +70,9 @@ def load_config(path=DEFAULT_CONFIG):
         narrow_tolerance = hierarchy.get("narrow_intermediate_tolerance")
         if narrow_tolerance is not None and (not _is_finite_number(narrow_tolerance) or narrow_tolerance <= 0):
             raise ValueError("hierarchy.narrow_intermediate_tolerance must be a positive finite number")
+        dense_spacing = hierarchy.get("dense_xyz_spacing")
+        if dense_spacing is not None and (not _is_finite_number(dense_spacing) or dense_spacing <= 0):
+            raise ValueError("hierarchy.dense_xyz_spacing must be a positive finite number")
     stages = curriculum.get("stages")
     if stages is not None:
         starts = [stage["start"] for stage in stages]

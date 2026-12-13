@@ -7,7 +7,8 @@ def compute_reward(cfg, *, distance, previous_distance, obstacle_distances,
                    collision, action, previous_action, precision_event,
                    truncated, waypoint_progress=0.0,
                    waypoint_reach_event=False, goal_distance_multiplier=1.0,
-                   first_clean_goal_event: bool = False):
+                   first_clean_goal_event: bool = False,
+                   clean_reach_step_event: bool = False):
     distances = np.asarray(obstacle_distances, dtype=float)
     action, previous_action = np.asarray(action, dtype=float), np.asarray(previous_action, dtype=float)
     if not (math.isfinite(distance) and math.isfinite(previous_distance)
@@ -42,6 +43,9 @@ def compute_reward(cfg, *, distance, previous_distance, obstacle_distances,
     clean_bonus = cfg.get("clean_goal_first_bonus", 0.0)
     if clean_bonus > 0:
         terms["clean_goal_first_bonus"] = float(clean_bonus) if first_clean_goal_event else 0.0
+    clean_step_bonus = cfg.get("clean_reach_step_bonus", 0.0)
+    if clean_step_bonus > 0:
+        terms["clean_reach_step_bonus"] = float(clean_step_bonus) if clean_reach_step_event else 0.0
     total = cfg["scale"]*sum(terms.values())
     if not math.isfinite(total):
         raise ValueError("Reward is not finite")
