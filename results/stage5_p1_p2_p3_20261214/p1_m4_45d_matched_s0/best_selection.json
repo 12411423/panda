@@ -1,0 +1,19 @@
+{
+  "event": "validation",
+  "step": 325000,
+  "stage": 3,
+  "next_stage": 3,
+  "decision": "hold",
+  "selection_score": 0.5166666666666666,
+  "stage_blocked_success": 0.4166666666666667,
+  "stage_no_collision_rate": 0.7083333333333334,
+  "layout_success": {
+    "normal": 0.75,
+    "wall": 0.5833333333333334,
+    "u_shape": 0.3333333333333333,
+    "narrow_passage": 0.3333333333333333
+  },
+  "normal_success": 0.75,
+  "blocked_success": 0.4166666666666667,
+  "no_collision_rate": 0.7083333333333334
+}

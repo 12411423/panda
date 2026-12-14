@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "all_160": {
+      "count": 160,
+      "reach_rate": 0.50625,
+      "no_collision_rate": 0.96875,
+      "success_rate": 0.5,
+      "blocked_success": 0.5368421052631579,
+      "replan_count_mean": 2.2375,
+      "planning_time_ms_mean": 46.039713245409075,
+      "min_link_clearance_mean": 0.07018235118517113
+    },
+    "normal": {
+      "count": 40,
+      "reach_rate": 0.75,
+      "no_collision_rate": 0.95,
+      "success_rate": 0.725,
+      "blocked_success": null,
+      "replan_count_mean": 1.25,
+      "planning_time_ms_mean": 32.03804276417941,
+      "min_link_clearance_mean": 0.09750474485064124
+    },
+    "normal_solvable": {
+      "count": 37,
+      "reach_rate": 0.7837837837837838,
+      "no_collision_rate": 0.972972972972973,
+      "success_rate": 0.7837837837837838,
+      "blocked_success": null,
+      "replan_count_mean": 1.135135135135135,
+      "planning_time_ms_mean": 32.192141742672064,
+      "min_link_clearance_mean": 0.10206960896526952
+    },
+    "wall": {
+      "count": 40,
+      "reach_rate": 0.8,
+      "no_collision_rate": 1.0,
+      "success_rate": 0.8,
+      "blocked_success": 0.8205128205128205,
+      "replan_count_mean": 1.05,
+      "planning_time_ms_mean": 42.1431906404905,
+      "min_link_clearance_mean": 0.06520530006216567
+    },
+    "wall_solvable": {
+      "count": 39,
+      "reach_rate": 0.8205128205128205,
+      "no_collision_rate": 1.0,
+      "success_rate": 0.8205128205128205,
+      "blocked_success": 0.8205128205128205,
+      "replan_count_mean": 0.9743589743589743,
+      "planning_time_ms_mean": 41.802207428890355,
+      "min_link_clearance_mean": 0.06431998900066013
+    },
+    "u_shape": {
+      "count": 40,
+      "reach_rate": 0.325,
+      "no_collision_rate": 1.0,
+      "success_rate": 0.325,
+      "blocked_success": 0.35135135135135137,
+      "replan_count_mean": 3.05,
+      "planning_time_ms_mean": 58.31834569980856,
+      "min_link_clearance_mean": 0.06857100989294086
+    },
+    "u_shape_solvable": {
+      "count": 37,
+      "reach_rate": 0.35135135135135137,
+      "no_collision_rate": 1.0,
+      "success_rate": 0.35135135135135137,
+      "blocked_success": 0.35135135135135137,
+      "replan_count_mean": 2.972972972972973,
+      "planning_time_ms_mean": 58.38160184086175,
+      "min_link_clearance_mean": 0.06712912668110729
+    },
+    "narrow_passage": {
+      "count": 40,
+      "reach_rate": 0.15,
+      "no_collision_rate": 0.925,
+      "success_rate": 0.15,
+      "blocked_success": 0.3157894736842105,
+      "replan_count_mean": 3.6,
+      "planning_time_ms_mean": 51.65927387715783,
+      "min_link_clearance_mean": 0.049448349934936756
+    },
+    "narrow_passage_solvable": {
+      "count": 19,
+      "reach_rate": 0.3157894736842105,
+      "no_collision_rate": 0.9473684210526315,
+      "success_rate": 0.3157894736842105,
+      "blocked_success": 0.3157894736842105,
+      "replan_count_mean": 3.1578947368421053,
+      "planning_time_ms_mean": 58.1375115526546,
+      "min_link_clearance_mean": 0.05062998063385169
+    },
+    "known_solvable_blocked": {
+      "count": 95,
+      "reach_rate": 0.5368421052631579,
+      "no_collision_rate": 0.9894736842105263,
+      "success_rate": 0.5368421052631579,
+      "blocked_success": 0.5368421052631579,
+      "replan_count_mean": 2.1894736842105265,
+      "planning_time_ms_mean": 51.52650607725311,
+      "min_link_clearance_mean": 0.06267607252915681
+    }
+  }
+}
