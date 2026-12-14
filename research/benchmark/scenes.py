@@ -1,4 +1,4 @@
-"""Generate and C-space pre-screen the fixed 160-scene development benchmark."""
+"""Generate and C-space pre-screen fixed benchmark scenes."""
 from __future__ import annotations
 
 import argparse
@@ -84,6 +84,9 @@ def generate_fixed_benchmark(
     out_path: Path = OUT_PATH, per_layout: int = 40, *,
     seed: int = DEFAULT_SEED, id_prefix: str = "", output: Path | None = None,
 ) -> dict:
+    if per_layout <= 0:
+        raise ValueError("per_layout must be positive")
+    width = max(2, len(str(per_layout - 1)))
     out_path = Path(out_path if output is None else output)
     cfg = load_config(ALIGNED_CONFIG)
     env = PandaPaperLikeEnv(ALIGNED_CONFIG, config=cfg, evaluation=True)
@@ -101,7 +104,7 @@ def generate_fixed_benchmark(
         for layout_idx, layout in enumerate(["normal", "wall", "u_shape", "narrow_passage"]):
             rng = np.random.default_rng(seed + layout_idx * 1000)
             for i in range(per_layout):
-                scene_id = f"{id_prefix}{layout}_{i:02d}"
+                scene_id = f"{id_prefix}{layout}_{i:0{width}d}"
                 scene_seed = seed + 10000 + layout_idx * 1000 + i
 
                 if layout == "normal":
@@ -190,8 +193,10 @@ def generate_fixed_benchmark(
         "summary_by_layout": summary,
         "scenes": scenes,
     }
-    if seed != DEFAULT_SEED or id_prefix:
-        payload.update(benchmark_name="guide2_fixed_heldout", seed=seed, id_prefix=id_prefix)
+    if seed != DEFAULT_SEED or id_prefix or per_layout != 40:
+        if seed != DEFAULT_SEED or id_prefix:
+            payload["benchmark_name"] = "guide2_fixed_heldout"
+        payload.update(seed=seed, id_prefix=id_prefix, per_layout=per_layout)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2) + "\n")
     return payload
@@ -201,11 +206,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--id-prefix", default="")
+    parser.add_argument("--per-layout", type=int, default=40)
     parser.add_argument("--output", type=Path, default=OUT_PATH)
     args = parser.parse_args()
     if args.seed < 0:
         parser.error("--seed must be nonnegative")
-    payload = generate_fixed_benchmark(seed=args.seed, id_prefix=args.id_prefix, output=args.output)
+    if args.per_layout <= 0:
+        parser.error("--per-layout must be positive")
+    payload = generate_fixed_benchmark(seed=args.seed, id_prefix=args.id_prefix, output=args.output,
+                                       per_layout=args.per_layout)
     print(json.dumps({"total_scenes": payload["total_scenes"], "summary_by_layout": payload["summary_by_layout"],
                       "output": str(args.output)}, indent=2))
 

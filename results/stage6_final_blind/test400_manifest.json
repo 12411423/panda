@@ -1,0 +1,32 @@
+{
+  "scenes_file": "results/stage6_final_blind/test400_blind.json",
+  "scenes_sha256": "9825afaa95cb492efe78eda8b9d02ee4b948bf17ecb3ba4ae1fc0e555a54b960",
+  "seed": 202690000,
+  "id_prefix": "t400_",
+  "per_layout": 100,
+  "total_scenes": 400,
+  "summary_by_layout": {
+    "normal": {
+      "count": 100,
+      "solvable_count": 96,
+      "solvable_rate": 0.96
+    },
+    "wall": {
+      "count": 100,
+      "solvable_count": 99,
+      "solvable_rate": 0.99
+    },
+    "u_shape": {
+      "count": 100,
+      "solvable_count": 97,
+      "solvable_rate": 0.97
+    },
+    "narrow_passage": {
+      "count": 100,
+      "solvable_count": 58,
+      "solvable_rate": 0.58
+    }
+  },
+  "known_solvable_blocked_count": 254,
+  "created_at": "2026-12-14T14:06:40.156902+00:00"
+}
